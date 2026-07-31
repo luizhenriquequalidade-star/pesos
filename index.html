@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Controle de Pesagem por Máquina</title>
+    <style>
+        :root {
+            --bg: #f0f4f8;
+            --surface: #ffffff;
+            --primary: #1a56db;
+            --primary-dark: #1e40af;
+            --primary-light: #dbeafe;
+            --success: #059669;
+            --success-light: #d1fae5;
+            --danger: #dc2626;
+            --danger-light: #fee2e2;
+            --warning: #d97706;
+            --warning-light: #fef3c7;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3a5f, #1a56db);
+            color: #fff;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .header .logo .icon {
+            font-size: 1.8rem;
+        }
+        .header .date-info {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-align: right;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 4px;
+            padding: 12px 24px;
+            background: var(--surface);
+            border-bottom: 2px solid var(--border);
+            flex-wrap: wrap;
+            position: sticky;
+            top: 72px;
+            z-index: 99;
+            box-shadow: var(--shadow);
+        }
+        .nav-tab {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            border-radius: 20px;
+            transition: var(--transition);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-tab:hover {
+            background: #f3f4f6;
+            color: var(--text);
+        }
+        .nav-tab.active {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: var(--shadow-md);
+        }
+        .nav-tab .badge {
+            background: #ef4444;
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+        .nav-tab.active .badge {
+            background: #fff;
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 20px 24px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+        .card-header {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        /* Dashboard Machine Cards */
+        .machine-card {
+            position: relative;
+            border-left: 5px solid var(--primary);
+            transition: var(--transition);
+            cursor: default;
+        }
+        .machine-card.no-pesagem {
+            border-left-color: #9ca3af;
+            opacity: 0.75;
+        }
+        .machine-card.status-ok {
+            border-left-color: var(--success);
+        }
+        .machine-card.status-warning {
+            border-left-color: var(--warning);
+        }
+        .machine-card.status-danger {
+            border-left-color: var(--danger);
+        }
+        .machine-card .machine-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .machine-card .last-info {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .machine-card .last-info strong {
+            color: var(--text);
+        }
+        .machine-card .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .status-badge.ok {
+            background: var(--success-light);
+            color: var(--success);
+        }
+        .status-badge.warning {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+        .status-badge.danger {
+            background: var(--danger-light);
+            color: var(--danger);
+        }
+        .status-badge.none {
+            background: #f3f4f6;
+            color: #9ca3af;
+        }
+        .machine-card .pesagens-hoje {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+        .machine-card .btn-pesar {
+            margin-top: 10px;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+        }
+        .btn-success:hover {
+            opacity: 0.9;
+        }
+        .btn-danger {
+            background: #fff;
+            color: var(--danger);
+            border: 2px solid var(--danger);
+        }
+        .btn-danger:hover {
+            background: var(--danger-light);
+        }
+        .btn-outline {
+            background: #fff;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary-light);
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            border-radius: 16px;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: #fafbfc;
+            font-family: inherit;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+            background: #fff;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        .form-row-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        @media (max-width: 768px) {
+            .form-row-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-tabs {
+                padding: 8px 12px;
+                gap: 2px;
+            }
+            .nav-tab {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+            .header {
+                padding: 12px 16px;
+            }
+            .header .logo {
+                font-size: 1rem;
+            }
+            .main-content {
+                padding: 12px;
+            }
+        }
+
+        /* Cavidades Grid */
+        .cavidades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .cavidade-input {
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem !important;
+            padding: 8px !important;
+        }
+        .cavidade-label {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            display: block;
+        }
+
+        /* Estatísticas em tempo real */
+        .stats-live {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 14px 18px;
+            background: #f8fafc;
+            border-radius: var(--radius-sm);
+            border: 2px dashed var(--border);
+            margin-top: 12px;
+            align-items: center;
+        }
+        .stat-item {
+            text-align: center;
+            min-width: 70px;
+        }
+        .stat-item .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .stat-item .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .stat-item.limits .stat-value {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+        .stat-item.status-ok .stat-value {
+            color: var(--success);
+        }
+        .stat-item.status-danger .stat-value {
+            color: var(--danger);
+        }
+
+        /* Tabela */
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        table th,
+        table td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        table th {
+            background: #f8fafc;
+            font-weight: 700;
+            color: var(--text);
+            position: sticky;
+            top: 0;
+        }
+        table tbody tr:hover {
+            background: #f0f7ff;
+        }
+        .row-expand {
+            cursor: pointer;
+            user-select: none;
+        }
+        .row-expand .expand-icon {
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+        .row-expand.expanded .expand-icon {
+            transform: rotate(90deg);
+        }
+        .detail-row {
+            display: none;
+        }
+        .detail-row.show {
+            display: table-row;
+            background: #fafcfd;
+        }
+        .detail-row td {
+            padding: 16px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .detail-cavidades {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .detail-cavidade-tag {
+            background: #eef2ff;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #1f2937;
+            color: #fff;
+            padding: 14px 22px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            box-shadow: var(--shadow-lg);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .toast.success {
+            background: #059669;
+        }
+        .toast.error {
+            background: #dc2626;
+        }
+
+        /* Filtros */
+        .filtros-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            margin-bottom: 16px;
+            padding: 16px;
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .filtros-bar .form-group {
+            margin-bottom: 0;
+            flex: 1;
+            min-width: 150px;
+        }
+        .filtros-bar .form-group label {
+            font-size: 0.8rem;
+        }
+        .filtros-bar .form-group input,
+        .filtros-bar .form-group select {
+            padding: 8px 10px;
+            font-size: 0.85rem;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+        .empty-state .empty-icon {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .highlight-number {
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+        .text-success {
+            color: var(--success);
+        }
+        .text-danger {
+            color: var(--danger);
+        }
+        .text-warning {
+            color: var(--warning);
+        }
+
+        /* Modal simples para confirmação */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 24px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+        .modal h3 {
+            margin-bottom: 12px;
+        }
+        .modal .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <span class="icon">⚖️</span>
+            <span>Sistema de Pesagem</span>
+        </div>
+        <div class="date-info">
+            <div id="headerDate"></div>
+            <div id="headerPesagensHoje" style="font-size:0.8rem;"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="dashboard">📊 Dashboard</button>
+        <button class="nav-tab" data-tab="novaPesagem">➕ Nova Pesagem</button>
+        <button class="nav-tab" data-tab="historico">📋 Histórico</button>
+        <button class="nav-tab" data-tab="cadastros">⚙️ Cadastros</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Dashboard -->
+        <div class="tab-content active" id="tab-dashboard">
+            <h2 style="margin-bottom:16px;">🏭 Máquinas Monitoradas</h2>
+            <div class="card-grid" id="dashboardGrid">
+                <div class="empty-state">
+                    <span class="empty-icon">📭</span>
+                    <p>Nenhuma máquina cadastrada.</p>
+                    <p>Vá em <strong>Cadastros</strong> para adicionar máquinas.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nova Pesagem -->
+        <div class="tab-content" id="tab-novaPesagem">
+            <div class="card">
+                <div class="card-header">📝 Registrar Nova Pesagem</div>
+                <form id="formPesagem" autocomplete="off">
+                    <div class="form-row form-row-3">
+                        <div class="form-group">
+                            <label for="selMaquina">🏗️ Máquina *</label>
+                            <select id="selMaquina" required>
+                                <option value="">Selecione...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="selProduto">📦 Produto *</label>
+                            <select id="selProduto" required>
+                                <option value="">Selecione...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputCiclo">🔄 Ciclo</label>
+                            <input type="text" id="inputCiclo" placeholder="Ex: CICLO-A1">
+                        </div>
+                    </div>
+                    <div class="form-row form-row-3">
+                        <div class="form-group">
+                            <label for="selTurno">🕐 Turno *</label>
+                            <select id="selTurno" required>
+                                <option value="">Selecione...</option>
+                                <option value="A">Turno A</option>
+                                <option value="B">Turno B</option>
+                                <option value="C">Turno C</option>
+                                <option value="D">Turno D</option>
+                                <option value="Matutino">Matutino</option>
+                                <option value="Vespertino">Vespertino</option>
+                                <option value="Noturno">Noturno</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputInspetor">👷 Inspetor *</label>
+                            <input type="text" id="inputInspetor" list="listaInspetores" placeholder="Nome do inspetor"
+                            required>
+                            <datalist id="listaInspetores"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputCavidades">🔢 Nº de Cavidades *</label>
+                            <input type="number" id="inputCavidades" min="1" max="100" value="12" required>
+                        </div>
+                    </div>
+
+                    <!-- Limites do produto selecionado -->
+                    <div id="infoProdutoLimites"
+                    style="display:none; padding:10px 14px; background:#f0f9ff; border-radius:8px; margin-bottom:12px; font-size:0.9rem; border-left:4px solid #1a56db;">
+                    <strong>Limites do Produto:</strong> <span id="txtLimites"></span>
+                </div>
+
+                <!-- Grid de cavidades -->
+                <div class="form-group">
+                    <label>⚖️ Pesos por Cavidade (gramas)</label>
+                    <div class="cavidades-grid" id="cavidadesGrid">
+                        <!-- Gerado dinamicamente -->
+                    </div>
+                    <small style="color:#6b7280;">Preencha todos os pesos. Campos vazios não serão considerados no cálculo.</small>
+                </div>
+
+                <!-- Estatísticas ao vivo -->
+                <div class="stats-live" id="statsLive">
+                    <div class="stat-item">
+                        <div class="stat-value" id="statMedia">-</div>
+                        <div class="stat-label">Média (g)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statMax">-</div>
+                        <div class="stat-label">Peso Máximo</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statMin">-</div>
+                        <div class="stat-label">Peso Mínimo</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statPreenchidos">0</div>
+                        <div class="stat-label">Preenchidos</div>
+                    </div>
+                    <div class="stat-item limits" id="statLimitsContainer" style="display:none;">
+                        <div class="stat-value" id="statLimits">-</div>
+                        <div class="stat-label">Faixa Aceitável</div>
+                    </div>
+                    <div class="stat-item" id="statStatusContainer" style="display:none;">
+                        <div class="stat-value" id="statStatus">-</div>
+                        <div class="stat-label">Status</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success" style="margin-top:16px; font-size:1rem; padding:12px 28px;">
+                    💾 Salvar Pesagem
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Histórico -->
+    <div class="tab-content" id="tab-historico">
+        <h2 style="margin-bottom:12px;">📋 Histórico de Pesagens</h2>
+        <div class="filtros-bar">
+            <div class="form-group">
+                <label>📅 Data Início</label>
+                <input type="date" id="filtroDataInicio">
+            </div>
+            <div class="form-group">
+                <label>📅 Data Fim</label>
+                <input type="date" id="filtroDataFim">
+            </div>
+            <div class="form-group">
+                <label>🏗️ Máquina</label>
+                <select id="filtroMaquina">
+                    <option value="">Todas</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>📦 Produto</label>
+                <select id="filtroProduto">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>👷 Inspetor</label>
+                <input type="text" id="filtroInspetor" placeholder="Nome...">
+            </div>
+            <div class="form-group" style="display:flex;align-items:flex-end;">
+                <button class="btn btn-primary" id="btnFiltrar">🔍 Filtrar</button>
+                <button class="btn btn-outline" id="btnLimparFiltros" style="margin-left:6px;">🗑️ Limpar</button>
+            </div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden;">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Data/Hora</th>
+                            <th>Máquina</th>
+                            <th>Produto</th>
+                            <th>Ciclo</th>
+                            <th>Turno</th>
+                            <th>Inspetor</th>
+                            <th>Cavidades</th>
+                            <th>Média (g)</th>
+                            <th>Máx (g)</th>
+                            <th>Mín (g)</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historicoTableBody">
+                        <tr>
+                            <td colspan="13" style="text-align:center;padding:30px;color:#9ca3af;">
+                                Nenhuma pesagem encontrada.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div style="margin-top:12px;text-align:right;color:var(--text-secondary);">
+            <span id="totalRegistros">0</span> registro(s) encontrado(s)
+        </div>
+    </div>
+
+    <!-- Cadastros -->
+    <div class="tab-content" id="tab-cadastros">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+            <!-- Máquinas -->
+            <div class="card">
+                <div class="card-header">🏗️ Gerenciar Máquinas</div>
+                <div class="form-group">
+                    <label>Nome da Máquina</label>
+                    <div style="display:flex;gap:8px;">
+                        <input type="text" id="inputNovaMaquina" placeholder="Ex: Injetora 01">
+                        <button class="btn btn-primary btn-sm" id="btnAddMaquina">Adicionar</button>
+                    </div>
+                </div>
+                <div id="listaMaquinas" style="margin-top:12px;">
+                    <p style="color:#9ca3af;">Nenhuma máquina cadastrada.</p>
+                </div>
+            </div>
+
+            <!-- Produtos -->
+            <div class="card">
+                <div class="card-header">📦 Gerenciar Produtos</div>
+                <div class="form-group">
+                    <label>Nome do Produto</label>
+                    <input type="text" id="inputNomeProduto" placeholder="Ex: Tampa Plástica">
+                </div>
+                <div class="form-row" style="grid-template-columns:1fr 1fr;">
+                    <div class="form-group">
+                        <label>Peso Médio Mínimo (g)</label>
+                        <input type="number" id="inputPesoMin" step="0.001" placeholder="Ex: 9.500">
+                    </div>
+                    <div class="form-group">
+                        <label>Peso Médio Máximo (g)</label>
+                        <input type="number" id="inputPesoMax" step="0.001" placeholder="Ex: 10.500">
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-sm" id="btnAddProduto">Adicionar Produto</button>
+                <div id="listaProdutos" style="margin-top:12px;">
+                    <p style="color:#9ca3af;">Nenhum produto cadastrado.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Modal de confirmação para exclusão -->
+<div class="modal-overlay" id="modalConfirm">
+    <div class="modal">
+        <h3>⚠️ Confirmar Exclusão</h3>
+        <p id="modalText">Tem certeza que deseja excluir este registro?</p>
+        <div class="modal-actions">
+            <button class="btn btn-danger btn-sm" id="btnConfirmDelete">Sim, Excluir</button>
+            <button class="btn btn-outline btn-sm" id="btnCancelDelete">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ==================== CONSTANTES ====================
+        const STORAGE_MAQUINAS = 'pesagem_sistema_maquinas';
+        const STORAGE_PRODUTOS = 'pesagem_sistema_produtos';
+        const STORAGE_PESAGENS = 'pesagem_sistema_pesagens';
+
+        // ==================== ESTADO ====================
+        let maquinas = [];
+        let produtos = [];
+        let pesagens = [];
+        let itemParaExcluir = null; // {tipo, id}
+
+        // ==================== ELEMENTOS DOM ====================
+        const $ = (sel) => document.querySelector(sel);
+        const $$ = (sel) => document.querySelectorAll(sel);
+
+        // Tabs
+        const navTabs = $('#navTabs');
+        const allTabContents = $$('.tab-content');
+
+        // Dashboard
+        const dashboardGrid = $('#dashboardGrid');
+        const headerDate = $('#headerDate');
+        const headerPesagensHoje = $('#headerPesagensHoje');
+
+        // Nova Pesagem
+        const formPesagem = $('#formPesagem');
+        const selMaquina = $('#selMaquina');
+        const selProduto = $('#selProduto');
+        const inputCiclo = $('#inputCiclo');
+        const selTurno = $('#selTurno');
+        const inputInspetor = $('#inputInspetor');
+        const listaInspetores = $('#listaInspetores');
+        const inputCavidades = $('#inputCavidades');
+        const cavidadesGrid = $('#cavidadesGrid');
+        const infoProdutoLimites = $('#infoProdutoLimites');
+        const txtLimites = $('#txtLimites');
+        const statsLive = $('#statsLive');
+        const statMedia = $('#statMedia');
+        const statMax = $('#statMax');
+        const statMin = $('#statMin');
+        const statPreenchidos = $('#statPreenchidos');
+        const statLimitsContainer = $('#statLimitsContainer');
+        const statLimits = $('#statLimits');
+        const statStatusContainer = $('#statStatusContainer');
+        const statStatus = $('#statStatus');
+
+        // Histórico
+        const historicoTableBody = $('#historicoTableBody');
+        const totalRegistros = $('#totalRegistros');
+        const filtroDataInicio = $('#filtroDataInicio');
+        const filtroDataFim = $('#filtroDataFim');
+        const filtroMaquina = $('#filtroMaquina');
+        const filtroProduto = $('#filtroProduto');
+        const filtroInspetor = $('#filtroInspetor');
+        const btnFiltrar = $('#btnFiltrar');
+        const btnLimparFiltros = $('#btnLimparFiltros');
+
+        // Cadastros
+        const inputNovaMaquina = $('#inputNovaMaquina');
+        const btnAddMaquina = $('#btnAddMaquina');
+        const listaMaquinas = $('#listaMaquinas');
+        const inputNomeProduto = $('#inputNomeProduto');
+        const inputPesoMin = $('#inputPesoMin');
+        const inputPesoMax = $('#inputPesoMax');
+        const btnAddProduto = $('#btnAddProduto');
+        const listaProdutos = $('#listaProdutos');
+
+        // Toast
+        const toast = $('#toast');
+
+        // Modal
+        const modalConfirm = $('#modalConfirm');
+        const modalText = $('#modalText');
+        const btnConfirmDelete = $('#btnConfirmDelete');
+        const btnCancelDelete = $('#btnCancelDelete');
+
+        // ==================== PERSISTÊNCIA ====================
+        function carregarDados() {
+            try {
+                maquinas = JSON.parse(localStorage.getItem(STORAGE_MAQUINAS) || '[]');
+                produtos = JSON.parse(localStorage.getItem(STORAGE_PRODUTOS) || '[]');
+                pesagens = JSON.parse(localStorage.getItem(STORAGE_PESAGENS) || '[]');
+            } catch (e) {
+                maquinas = [];
+                produtos = [];
+                pesagens = [];
+            }
+        }
+
+        function salvarMaquinas() {
+            localStorage.setItem(STORAGE_MAQUINAS, JSON.stringify(maquinas));
+        }
+
+        function salvarProdutos() {
+            localStorage.setItem(STORAGE_PRODUTOS, JSON.stringify(produtos));
+        }
+
+        function salvarPesagens() {
+            localStorage.setItem(STORAGE_PESAGENS, JSON.stringify(pesagens));
+        }
+
+        function gerarId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2, 6);
+        }
+
+        // ==================== TOAST ====================
+        let toastTimeout;
+
+        function mostrarToast(msg, tipo = '') {
+            clearTimeout(toastTimeout);
+            toast.textContent = msg;
+            toast.className = 'toast ' + tipo + ' show';
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // ==================== MODAL ====================
+        function mostrarModal(texto, callback) {
+            modalText.textContent = texto;
+            modalConfirm.classList.add('show');
+            btnConfirmDelete.onclick = () => {
+                modalConfirm.classList.remove('show');
+                if (callback) callback();
+            };
+            btnCancelDelete.onclick = () => {
+                modalConfirm.classList.remove('show');
+            };
+        }
+
+        // ==================== ATUALIZAR HEADER ====================
+        function atualizarHeader() {
+            const agora = new Date();
+            const options = { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' };
+            headerDate.textContent = agora.toLocaleDateString('pt-BR', options);
+            const hoje = new Date();
+            hoje.setHours(0, 0, 0, 0);
+            const amanha = new Date(hoje);
+            amanha.setDate(amanha.getDate() + 1);
+            const pesagensHoje = pesagens.filter(p => {
+                const d = new Date(p.dataHora);
+                return d >= hoje && d < amanha;
+            });
+            headerPesagensHoje.textContent = `📅 Hoje: ${pesagensHoje.length} pesagem(ns) registrada(s)`;
+        }
+
+        // ==================== ATUALIZAR SELECTS ====================
+        function atualizarSelectMaquinas() {
+            const selects = [selMaquina, filtroMaquina];
+            selects.forEach(sel => {
+                if (!sel) return;
+                const valAtual = sel.value;
+                sel.innerHTML = '<option value="">' + (sel === filtroMaquina ? 'Todas' : 'Selecione...') +
+                    '</option>';
+                maquinas.forEach(m => {
+                    sel.innerHTML += `<option value="${m}">${m}</option>`;
+                });
+                if (valAtual && maquinas.includes(valAtual)) sel.value = valAtual;
+            });
+        }
+
+        function atualizarSelectProdutos() {
+            const selects = [selProduto, filtroProduto];
+            selects.forEach(sel => {
+                if (!sel) return;
+                const valAtual = sel.value;
+                sel.innerHTML = '<option value="">' + (sel === filtroProduto ? 'Todos' : 'Selecione...') +
+                    '</option>';
+                produtos.forEach(p => {
+                    sel.innerHTML +=
+                        `<option value="${p.id}">${p.nome} (${p.pesoMedioMin}g - ${p.pesoMedioMax}g)</option>`;
+                });
+                if (valAtual && produtos.some(p => p.id === valAtual)) sel.value = valAtual;
+            });
+        }
+
+        function atualizarDatalistInspetores() {
+            const inspetoresSet = new Set();
+            pesagens.forEach(p => {
+                if (p.inspetor) inspetoresSet.add(p.inspetor);
+            });
+            listaInspetores.innerHTML = '';
+            inspetoresSet.forEach(i => {
+                listaInspetores.innerHTML += `<option value="${i}">`;
+            });
+        }
+
+        // ==================== DASHBOARD ====================
+        function renderDashboard() {
+            if (maquinas.length === 0) {
+                dashboardGrid.innerHTML = `
+                    <div class="empty-state" style="grid-column:1/-1;">
+                        <span class="empty-icon">📭</span>
+                        <p>Nenhuma máquina cadastrada.</p>
+                        <p>Vá em <strong>Cadastros</strong> para adicionar máquinas.</p>
+                    </div>`;
+                return;
+            }
+
+            const hoje = new Date();
+            hoje.setHours(0, 0, 0, 0);
+            const amanha = new Date(hoje);
+            amanha.setDate(amanha.getDate() + 1);
+
+            dashboardGrid.innerHTML = maquinas.map(nomeMaquina => {
+                // Pesagens desta máquina (mais recente primeiro)
+                const pesagensMaquina = pesagens
+                    .filter(p => p.maquina === nomeMaquina)
+                    .sort((a, b) => new Date(b.dataHora) - new Date(a.dataHora));
+
+                const ultima = pesagensMaquina[0] || null;
+                const pesagensHoje = pesagensMaquina.filter(p => {
+                    const d = new Date(p.dataHora);
+                    return d >= hoje && d < amanha;
+                });
+
+                let statusClass = 'none';
+                let statusText = 'Sem pesagens';
+                let borderClass = 'no-pesagem';
+
+                if (ultima) {
+                    const media = ultima.media;
+                    const minOk = ultima.produtoPesoMedioMin;
+                    const maxOk = ultima.produtoPesoMedioMax;
+                    if (media >= minOk && media <= maxOk) {
+                        statusClass = 'ok';
+                        statusText = '✅ Dentro dos limites';
+                        borderClass = 'status-ok';
+                    } else if (media < minOk) {
+                        statusClass = 'danger';
+                        statusText = '⚠️ Abaixo do mínimo';
+                        borderClass = 'status-danger';
+                    } else {
+                        statusClass = 'warning';
+                        statusText = '⚠️ Acima do máximo';
+                        borderClass = 'status-warning';
+                    }
+                }
+
+                let ultimaInfo = 'Nenhuma pesagem registrada';
+                if (ultima) {
+                    const dataUltima = new Date(ultima.dataHora);
+                    ultimaInfo = `
+                        <strong>Última:</strong> ${dataUltima.toLocaleString('pt-BR')}<br>
+                        <strong>Produto:</strong> ${ultima.produtoNome}<br>
+                        <strong>Média:</strong> ${ultima.media.toFixed(3)}g
+                        (Limite: ${ultima.produtoPesoMedioMin.toFixed(2)}g - ${ultima.produtoPesoMedioMax.toFixed(2)}g)<br>
+                        <strong>Inspetor:</strong> ${ultima.inspetor} | <strong>Turno:</strong> ${ultima.turno}
+                    `;
+                }
+
+                return `
+                    <div class="card machine-card ${borderClass}">
+                        <div class="machine-name">🏗️ ${nomeMaquina}</div>
+                        <div class="last-info">${ultimaInfo}</div>
+                        <span class="status-badge ${statusClass}">${statusText}</span>
+                        <div class="pesagens-hoje">📅 Pesagens hoje: <strong>${pesagensHoje.length}</strong></div>
+                        <button class="btn btn-primary btn-sm btn-pesar" data-maquina="${nomeMaquina}">
+                            ➕ Nova Pesagem
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            // Adicionar eventos aos botões "Nova Pesagem"
+            dashboardGrid.querySelectorAll('.btn-pesar').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const maq = btn.dataset.maquina;
+                    mudarTab('novaPesagem');
+                    selMaquina.value = maq;
+                    atualizarCavidadesGrid();
+                });
+            });
+        }
+
+        // ==================== CAVIDADES GRID ====================
+        function atualizarCavidadesGrid() {
+            const num = parseInt(inputCavidades.value) || 12;
+            if (num < 1) inputCavidades.value = 1;
+            if (num > 100) inputCavidades.value = 100;
+            const n = Math.max(1, Math.min(100, num));
+            inputCavidades.value = n;
+
+            let html = '';
+            for (let i = 1; i <= n; i++) {
+                html += `
+                    <div>
+                        <span class="cavidade-label">Cav. ${i}</span>
+                        <input type="number" step="0.001" class="cavidade-input" data-cavidade="${i}"
+                               placeholder="0.000" min="0">
+                    </div>`;
+            }
+            cavidadesGrid.innerHTML = html;
+
+            // Adicionar event listeners
+            cavidadesGrid.querySelectorAll('.cavidade-input').forEach(input => {
+                input.addEventListener('input', atualizarEstatisticas);
+            });
+
+            atualizarEstatisticas();
+        }
+
+        function obterPesosCavidades() {
+            const inputs = cavidadesGrid.querySelectorAll('.cavidade-input');
+            const pesos = [];
+            inputs.forEach(inp => {
+                const val = parseFloat(inp.value);
+                if (!isNaN(val) && inp.value.trim() !== '') {
+                    pesos.push(val);
+                }
+            });
+            return pesos;
+        }
+
+        function atualizarEstatisticas() {
+            const pesos = obterPesosCavidades();
+            const totalCavidades = parseInt(inputCavidades.value) || 12;
+            const preenchidos = pesos.length;
+
+            statPreenchidos.textContent = `${preenchidos}/${totalCavidades}`;
+
+            if (pesos.length > 0) {
+                const soma = pesos.reduce((a, b) => a + b, 0);
+                const media = soma / pesos.length;
+                const max = Math.max(...pesos);
+                const min = Math.min(...pesos);
+
+                statMedia.textContent = media.toFixed(3);
+                statMax.textContent = max.toFixed(3);
+                statMin.textContent = min.toFixed(3);
+            } else {
+                statMedia.textContent = '-';
+                statMax.textContent = '-';
+                statMin.textContent = '-';
+            }
+
+            // Verificar limites do produto selecionado
+            const produtoId = selProduto.value;
+            if (produtoId && pesos.length > 0) {
+                const produto = produtos.find(p => p.id === produtoId);
+                if (produto) {
+                    statLimitsContainer.style.display = '';
+                    statLimits.textContent = `${produto.pesoMedioMin.toFixed(2)}g - ${produto.pesoMedioMax.toFixed(2)}g`;
+                    statStatusContainer.style.display = '';
+
+                    const media = pesos.reduce((a, b) => a + b, 0) / pesos.length;
+                    if (media >= produto.pesoMedioMin && media <= produto.pesoMedioMax) {
+                        statStatus.textContent = '✅ OK';
+                        statStatusContainer.className = 'stat-item status-ok';
+                    } else if (media < produto.pesoMedioMin) {
+                        statStatus.textContent = '⚠️ ABAIXO';
+                        statStatusContainer.className = 'stat-item status-danger';
+                    } else {
+                        statStatus.textContent = '⚠️ ACIMA';
+                        statStatusContainer.className = 'stat-item status-danger';
+                    }
+                } else {
+                    statLimitsContainer.style.display = 'none';
+                    statStatusContainer.style.display = 'none';
+                }
+            } else if (produtoId && pesos.length === 0) {
+                const produto = produtos.find(p => p.id === produtoId);
+                if (produto) {
+                    statLimitsContainer.style.display = '';
+                    statLimits.textContent =
+                        `${produto.pesoMedioMin.toFixed(2)}g - ${produto.pesoMedioMax.toFixed(2)}g`;
+                } else {
+                    statLimitsContainer.style.display = 'none';
+                }
+                statStatusContainer.style.display = 'none';
+            } else {
+                statLimitsContainer.style.display = 'none';
+                statStatusContainer.style.display = 'none';
+            }
+        }
+
+        // ==================== INFO PRODUTO ====================
+        function atualizarInfoProduto() {
+            const produtoId = selProduto.value;
+            if (produtoId) {
+                const produto = produtos.find(p => p.id === produtoId);
+                if (produto) {
+                    infoProdutoLimites.style.display = '';
+                    txtLimites.textContent =
+                        `Média entre ${produto.pesoMedioMin.toFixed(3)}g e ${produto.pesoMedioMax.toFixed(3)}g`;
+                } else {
+                    infoProdutoLimites.style.display = 'none';
+                }
+            } else {
+                infoProdutoLimites.style.display = 'none';
+            }
+            atualizarEstatisticas();
+        }
+
+        // ==================== SALVAR PESAGEM ====================
+        function salvarPesagem(e) {
+            e.preventDefault();
+
+            const maquina = selMaquina.value;
+            const produtoId = selProduto.value;
+            const ciclo = inputCiclo.value.trim();
+            const turno = selTurno.value;
+            const inspetor = inputInspetor.value.trim();
+            const numCavidades = parseInt(inputCavidades.value);
+
+            // Validações
+            if (!maquina) { mostrarToast('Selecione uma máquina!', 'error'); return; }
+            if (!produtoId) { mostrarToast('Selecione um produto!', 'error'); return; }
+            if (!turno) { mostrarToast('Selecione o turno!', 'error'); return; }
+            if (!inspetor) { mostrarToast('Informe o nome do inspetor!', 'error'); return; }
+            if (!numCavidades || numCavidades < 1) { mostrarToast('Número de cavidades inválido!', 'error'); return; }
+
+            const produto = produtos.find(p => p.id === produtoId);
+            if (!produto) { mostrarToast('Produto não encontrado!', 'error'); return; }
+
+            // Coletar pesos
+            const inputsCav = cavidadesGrid.querySelectorAll('.cavidade-input');
+            const cavidades = [];
+            let todosPreenchidos = true;
+            inputsCav.forEach(inp => {
+                const num = parseInt(inp.dataset.cavidade);
+                const val = parseFloat(inp.value);
+                if (isNaN(val) || inp.value.trim() === '') {
+                    todosPreenchidos = false;
+                } else {
+                    cavidades.push({ num, peso: val });
+                }
+            });
+
+            if (!todosPreenchidos || cavidades.length !== numCavidades) {
+                mostrarToast('Preencha todos os pesos das cavidades!', 'error');
+                return;
+            }
+
+            const pesos = cavidades.map(c => c.peso);
+            const media = pesos.reduce((a, b) => a + b, 0) / pesos.length;
+            const pesoMax = Math.max(...pesos);
+            const pesoMin = Math.min(...pesos);
+
+            const novaPesagem = {
+                id: gerarId(),
+                maquina,
+                produtoId: produto.id,
+                produtoNome: produto.nome,
+                produtoPesoMedioMin: produto.pesoMedioMin,
+                produtoPesoMedioMax: produto.pesoMedioMax,
+                ciclo,
+                turno,
+                inspetor,
+                dataHora: new Date().toISOString(),
+                numCavidades,
+                cavidades,
+                media,
+                pesoMax,
+                pesoMin,
+            };
+
+            pesagens.push(novaPesagem);
+            salvarPesagens();
+            atualizarDatalistInspetores();
+            atualizarHeader();
+            renderDashboard();
+            renderHistorico();
+
+            // Feedback
+            const statusMedia = (media >= produto.pesoMedioMin && media <= produto.pesoMedioMax) ? '✅ OK' : '⚠️ FORA';
+            mostrarToast(`Pesagem salva! Média: ${media.toFixed(3)}g ${statusMedia}`, 'success');
+
+            // Limpar formulário
+            formPesagem.reset();
+            inputCavidades.value = 12;
+            infoProdutoLimites.style.display = 'none';
+            atualizarCavidadesGrid();
+            statMedia.textContent = '-';
+            statMax.textContent = '-';
+            statMin.textContent = '-';
+            statPreenchidos.textContent = '0';
+            statLimitsContainer.style.display = 'none';
+            statStatusContainer.style.display = 'none';
+            selMaquina.focus();
+        }
+
+        // ==================== HISTÓRICO ====================
+        function filtrarPesagens() {
+            let resultado = [...pesagens];
+
+            const di = filtroDataInicio.value;
+            const df = filtroDataFim.value;
+            const maq = filtroMaquina.value;
+            const prod = filtroProduto.value;
+            const insp = filtroInspetor.value.trim().toLowerCase();
+
+            if (di) {
+                const dataInicio = new Date(di);
+                dataInicio.setHours(0, 0, 0, 0);
+                resultado = resultado.filter(p => new Date(p.dataHora) >= dataInicio);
+            }
+            if (df) {
+                const dataFim = new Date(df);
+                dataFim.setHours(23, 59, 59, 999);
+                resultado = resultado.filter(p => new Date(p.dataHora) <= dataFim);
+            }
+            if (maq) {
+                resultado = resultado.filter(p => p.maquina === maq);
+            }
+            if (prod) {
+                resultado = resultado.filter(p => p.produtoId === prod);
+            }
+            if (insp) {
+                resultado = resultado.filter(p => p.inspetor.toLowerCase().includes(insp));
+            }
+
+            // Ordenar por data (mais recente primeiro)
+            resultado.sort((a, b) => new Date(b.dataHora) - new Date(a.dataHora));
+
+            return resultado;
+        }
+
+        function renderHistorico() {
+            const resultado = filtrarPesagens();
+            totalRegistros.textContent = resultado.length;
+
+            if (resultado.length === 0) {
+                historicoTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="13" style="text-align:center;padding:30px;color:#9ca3af;">
+                            Nenhuma pesagem encontrada com os filtros atuais.
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            historicoTableBody.innerHTML = resultado.map((p, index) => {
+                const data = new Date(p.dataHora);
+                const dataStr = data.toLocaleDateString('pt-BR') + ' ' + data.toLocaleTimeString(
+                'pt-BR', { hour: '2-digit', minute: '2-digit' });
+                const media = p.media;
+                const minOk = p.produtoPesoMedioMin;
+                const maxOk = p.produtoPesoMedioMax;
+                let statusHtml = '';
+                let statusClasse = '';
+                if (media >= minOk && media <= maxOk) {
+                    statusHtml = '<span class="status-badge ok">✅ OK</span>';
+                    statusClasse = 'ok';
+                } else if (media < minOk) {
+                    statusHtml = '<span class="status-badge danger">⚠️ Abaixo</span>';
+                    statusClasse = 'danger';
+                } else {
+                    statusHtml = '<span class="status-badge warning">⚠️ Acima</span>';
+                    statusClasse = 'warning';
+                }
+
+                const rowId = `row-${p.id}`;
+                const detailId = `detail-${p.id}`;
+
+                // Criar tags das cavidades para o detalhe
+                const cavidadesTags = p.cavidades.map(c =>
+                    `<span class="detail-cavidade-tag">C${c.num}: <strong>${c.peso.toFixed(3)}g</strong></span>`
+                ).join(' ');
+
+                return `
+                    <tr class="row-expand" data-rowid="${rowId}" data-detailid="${detailId}">
+                        <td><span class="expand-icon">▶</span></td>
+                        <td>${dataStr}</td>
+                        <td><strong>${p.maquina}</strong></td>
+                        <td>${p.produtoNome}</td>
+                        <td>${p.ciclo || '-'}</td>
+                        <td>${p.turno}</td>
+                        <td>${p.inspetor}</td>
+                        <td>${p.numCavidades}</td>
+                        <td><strong>${media.toFixed(3)}</strong></td>
+                        <td>${p.pesoMax.toFixed(3)}</td>
+                        <td>${p.pesoMin.toFixed(3)}</td>
+                        <td>${statusHtml}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm btn-excluir-pesagem" data-id="${p.id}" title="Excluir">
+                                🗑️
+                            </button>
+                        </td>
+                    </tr>
+                    <tr class="detail-row" id="${detailId}">
+                        <td colspan="13">
+                            <strong>📋 Detalhes das Cavidades:</strong>
+                            <div class="detail-cavidades" style="margin-top:8px;">${cavidadesTags}</div>
+                            <div style="margin-top:8px;font-size:0.8rem;">
+                                Limites do produto na data: 
+                                <strong>${minOk.toFixed(3)}g</strong> a <strong>${maxOk.toFixed(3)}g</strong> | 
+                                Média: <strong>${media.toFixed(3)}g</strong>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Event listeners para expandir
+            historicoTableBody.querySelectorAll('.row-expand').forEach(row => {
+                row.addEventListener('click', function(e) {
+                    if (e.target.closest('.btn-excluir-pesagem')) return; // não expandir ao clicar no botão
+                    const detailId = this.dataset.detailid;
+                    const detailRow = document.getElementById(detailId);
+                    if (detailRow) {
+                        detailRow.classList.toggle('show');
+                        this.classList.toggle('expanded');
+                    }
+                });
+            });
+
+            // Event listeners para excluir
+            historicoTableBody.querySelectorAll('.btn-excluir-pesagem').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const id = this.dataset.id;
+                    mostrarModal('Tem certeza que deseja excluir esta pesagem? Esta ação não pode ser desfeita.',
+                        () => {
+                            excluirPesagem(id);
+                        });
+                });
+            });
+        }
+
+        function excluirPesagem(id) {
+            pesagens = pesagens.filter(p => p.id !== id);
+            salvarPesagens();
+            atualizarDatalistInspetores();
+            atualizarHeader();
+            renderDashboard();
+            renderHistorico();
+            mostrarToast('Pesagem excluída com sucesso!', 'success');
+        }
+
+        // ==================== CADASTROS ====================
+        function renderListaMaquinas() {
+            if (maquinas.length === 0) {
+                listaMaquinas.innerHTML = '<p style="color:#9ca3af;">Nenhuma máquina cadastrada.</p>';
+                return;
+            }
+            listaMaquinas.innerHTML = maquinas.map((m, i) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f9fafb;border-radius:8px;margin-bottom:6px;border:1px solid #e5e7eb;">
+                    <span>🏗️ <strong>${m}</strong></span>
+                    <button class="btn btn-danger btn-sm btn-remover-maquina" data-index="${i}" title="Remover">🗑️</button>
+                </div>
+            `).join('');
+
+            listaMaquinas.querySelectorAll('.btn-remover-maquina').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const idx = parseInt(this.dataset.index);
+                    const nome = maquinas[idx];
+                    // Verificar se há pesagens vinculadas
+                    const temPesagens = pesagens.some(p => p.maquina === nome);
+                    const msg = temPesagens ?
+                        `A máquina "${nome}" possui pesagens registradas. Excluí-la não apagará o histórico. Deseja continuar?` :
+                        `Remover a máquina "${nome}"?`;
+                    mostrarModal(msg, () => {
+                        maquinas.splice(idx, 1);
+                        salvarMaquinas();
+                        atualizarSelectMaquinas();
+                        renderListaMaquinas();
+                        renderDashboard();
+                        mostrarToast('Máquina removida!', 'success');
+                    });
+                });
+            });
+        }
+
+        function renderListaProdutos() {
+            if (produtos.length === 0) {
+                listaProdutos.innerHTML = '<p style="color:#9ca3af;">Nenhum produto cadastrado.</p>';
+                return;
+            }
+            listaProdutos.innerHTML = produtos.map((p, i) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f9fafb;border-radius:8px;margin-bottom:6px;border:1px solid #e5e7eb;">
+                    <div>
+                        <strong>📦 ${p.nome}</strong><br>
+                        <small>Limites: ${p.pesoMedioMin.toFixed(3)}g - ${p.pesoMedioMax.toFixed(3)}g</small>
+                    </div>
+                    <button class="btn btn-danger btn-sm btn-remover-produto" data-index="${i}" title="Remover">🗑️</button>
+                </div>
+            `).join('');
+
+            listaProdutos.querySelectorAll('.btn-remover-produto').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const idx = parseInt(this.dataset.index);
+                    const nome = produtos[idx].nome;
+                    const temPesagens = pesagens.some(p => p.produtoId === produtos[idx].id);
+                    const msg = temPesagens ?
+                        `O produto "${nome}" possui pesagens registradas. Excluí-lo não apagará o histórico. Deseja continuar?` :
+                        `Remover o produto "${nome}"?`;
+                    mostrarModal(msg, () => {
+                        produtos.splice(idx, 1);
+                        salvarProdutos();
+                        atualizarSelectProdutos();
+                        renderListaProdutos();
+                        atualizarInfoProduto();
+                        mostrarToast('Produto removido!', 'success');
+                    });
+                });
+            });
+        }
+
+        function adicionarMaquina() {
+            const nome = inputNovaMaquina.value.trim();
+            if (!nome) { mostrarToast('Digite o nome da máquina!', 'error'); return; }
+            if (maquinas.includes(nome)) { mostrarToast('Máquina já cadastrada!', 'error'); return; }
+            maquinas.push(nome);
+            salvarMaquinas();
+            atualizarSelectMaquinas();
+            renderListaMaquinas();
+            renderDashboard();
+            inputNovaMaquina.value = '';
+            mostrarToast('Máquina adicionada!', 'success');
+        }
+
+        function adicionarProduto() {
+            const nome = inputNomeProduto.value.trim();
+            const min = parseFloat(inputPesoMin.value);
+            const max = parseFloat(inputPesoMax.value);
+
+            if (!nome) { mostrarToast('Digite o nome do produto!', 'error'); return; }
+            if (isNaN(min) || isNaN(max)) { mostrarToast('Informe os limites de peso!', 'error'); return; }
+            if (min >= max) { mostrarToast('Peso mínimo deve ser menor que o máximo!', 'error'); return; }
+            if (min < 0 || max < 0) { mostrarToast('Os pesos devem ser positivos!', 'error'); return; }
+
+            const novoProduto = {
+                id: gerarId(),
+                nome,
+                pesoMedioMin: min,
+                pesoMedioMax: max,
+            };
+            produtos.push(novoProduto);
+            salvarProdutos();
+            atualizarSelectProdutos();
+            renderListaProdutos();
+            inputNomeProduto.value = '';
+            inputPesoMin.value = '';
+            inputPesoMax.value = '';
+            mostrarToast('Produto adicionado!', 'success');
+        }
+
+        // ==================== NAVEGAÇÃO ====================
+        function mudarTab(nomeTab) {
+            // Atualizar botões
+            navTabs.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.tab === nomeTab);
+            });
+            // Atualizar conteúdo
+            allTabContents.forEach(content => {
+                content.classList.toggle('active', content.id === 'tab-' + nomeTab);
+            });
+
+            // Renderizar conteúdo específico
+            if (nomeTab === 'dashboard') renderDashboard();
+            if (nomeTab === 'historico') renderHistorico();
+            if (nomeTab === 'novaPesagem') {
+                atualizarSelectMaquinas();
+                atualizarSelectProdutos();
+                atualizarCavidadesGrid();
+                atualizarInfoProduto();
+            }
+            if (nomeTab === 'cadastros') {
+                renderListaMaquinas();
+                renderListaProdutos();
+            }
+        }
+
+        // ==================== INICIALIZAÇÃO ====================
+        function inicializar() {
+            carregarDados();
+            atualizarHeader();
+            atualizarSelectMaquinas();
+            atualizarSelectProdutos();
+            atualizarDatalistInspetores();
+            atualizarCavidadesGrid();
+            renderDashboard();
+            renderHistorico();
+            renderListaMaquinas();
+            renderListaProdutos();
+
+            // Event listeners - Tabs
+            navTabs.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    mudarTab(tab.dataset.tab);
+                });
+            });
+
+            // Event listeners - Nova Pesagem
+            formPesagem.addEventListener('submit', salvarPesagem);
+            inputCavidades.addEventListener('change', atualizarCavidadesGrid);
+            inputCavidades.addEventListener('input', () => {
+                // Debounce simples
+                clearTimeout(inputCavidades._timeout);
+                inputCavidades._timeout = setTimeout(atualizarCavidadesGrid, 300);
+            });
+            selProduto.addEventListener('change', atualizarInfoProduto);
+            selMaquina.addEventListener('change', () => {
+                // Poderia pré-selecionar algo
+            });
+
+            // Event listeners - Histórico
+            btnFiltrar.addEventListener('click', renderHistorico);
+            btnLimparFiltros.addEventListener('click', () => {
+                filtroDataInicio.value = '';
+                filtroDataFim.value = '';
+                filtroMaquina.value = '';
+                filtroProduto.value = '';
+                filtroInspetor.value = '';
+                renderHistorico();
+            });
+            // Filtrar ao pressionar Enter no campo inspetor
+            filtroInspetor.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') renderHistorico();
+            });
+
+            // Event listeners - Cadastros
+            btnAddMaquina.addEventListener('click', adicionarMaquina);
+            inputNovaMaquina.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault();
+                    adicionarMaquina(); }
+            });
+            btnAddProduto.addEventListener('click', adicionarProduto);
+
+            // Fechar modal ao clicar fora
+            modalConfirm.addEventListener('click', function(e) {
+                if (e.target === modalConfirm) {
+                    modalConfirm.classList.remove('show');
+                }
+            });
+
+            // Atualizar header a cada minuto
+            setInterval(atualizarHeader, 60000);
+
+            console.log('✅ Sistema de Pesagem inicializado com sucesso!');
+            console.log(`   Máquinas: ${maquinas.length} | Produtos: ${produtos.length} | Pesagens: ${pesagens.length}`);
+        }
+
+        // ==================== INICIAR ====================
+        document.addEventListener('DOMContentLoaded', inicializar);
+    })();
+</script>
+</body>
+</html>
