@@ -27,13 +27,11 @@
             --radius-sm: 8px;
             --transition: 0.2s ease;
         }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             background: var(--bg);
@@ -41,8 +39,6 @@
             min-height: 100vh;
             line-height: 1.6;
         }
-
-        /* Header */
         .header {
             background: linear-gradient(135deg, #1e3a5f, #1a56db);
             color: #fff;
@@ -73,8 +69,6 @@
             opacity: 0.9;
             text-align: right;
         }
-
-        /* Navigation Tabs */
         .nav-tabs {
             display: flex;
             gap: 4px;
@@ -111,20 +105,6 @@
             color: #fff;
             box-shadow: var(--shadow-md);
         }
-        .nav-tab .badge {
-            background: #ef4444;
-            color: #fff;
-            font-size: 0.7rem;
-            padding: 2px 8px;
-            border-radius: 10px;
-            font-weight: 700;
-        }
-        .nav-tab.active .badge {
-            background: #fff;
-            color: var(--primary);
-        }
-
-        /* Main Content */
         .main-content {
             padding: 20px 24px 40px;
             max-width: 1400px;
@@ -138,17 +118,9 @@
             display: block;
         }
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
-        /* Cards */
         .card {
             background: var(--surface);
             border-radius: var(--radius);
@@ -173,8 +145,6 @@
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 16px;
         }
-
-        /* Dashboard Machine Cards */
         .machine-card {
             position: relative;
             border-left: 5px solid var(--primary);
@@ -193,6 +163,10 @@
         }
         .machine-card.status-danger {
             border-left-color: var(--danger);
+        }
+        .machine-card.status-clean {
+            border-left-color: #3b82f6;
+            background: #f0f7ff;
         }
         .machine-card .machine-name {
             font-size: 1.2rem;
@@ -232,6 +206,10 @@
             background: #f3f4f6;
             color: #9ca3af;
         }
+        .status-badge.info {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
         .machine-card .pesagens-hoje {
             font-size: 0.8rem;
             color: var(--text-secondary);
@@ -243,8 +221,6 @@
             padding: 8px 16px;
             font-size: 0.85rem;
         }
-
-        /* Buttons */
         .btn {
             padding: 10px 20px;
             border: none;
@@ -294,12 +270,13 @@
             font-size: 0.8rem;
             border-radius: 16px;
         }
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
+        .btn-warning {
+            background: #f59e0b;
+            color: #fff;
         }
-
-        /* Forms */
+        .btn-warning:hover {
+            background: #d97706;
+        }
         .form-group {
             margin-bottom: 16px;
         }
@@ -346,26 +323,7 @@
             .card-grid {
                 grid-template-columns: 1fr;
             }
-            .nav-tabs {
-                padding: 8px 12px;
-                gap: 2px;
-            }
-            .nav-tab {
-                padding: 8px 12px;
-                font-size: 0.8rem;
-            }
-            .header {
-                padding: 12px 16px;
-            }
-            .header .logo {
-                font-size: 1rem;
-            }
-            .main-content {
-                padding: 12px;
-            }
         }
-
-        /* Cavidades Grid */
         .cavidades-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
@@ -385,8 +343,6 @@
             font-weight: 500;
             display: block;
         }
-
-        /* Estatísticas em tempo real */
         .stats-live {
             display: flex;
             gap: 16px;
@@ -423,8 +379,6 @@
         .stat-item.status-danger .stat-value {
             color: var(--danger);
         }
-
-        /* Tabela */
         .table-container {
             overflow-x: auto;
             border-radius: var(--radius);
@@ -487,8 +441,13 @@
             font-size: 0.8rem;
             font-weight: 500;
         }
-
-        /* Toast */
+        .limpeza-row {
+            background: #fffbeb;
+        }
+        .limpeza-row td {
+            color: #92400e;
+            font-style: italic;
+        }
         .toast {
             position: fixed;
             bottom: 24px;
@@ -516,8 +475,6 @@
         .toast.error {
             background: #dc2626;
         }
-
-        /* Filtros */
         .filtros-bar {
             display: flex;
             gap: 10px;
@@ -542,8 +499,6 @@
             padding: 8px 10px;
             font-size: 0.85rem;
         }
-
-        /* Empty state */
         .empty-state {
             text-align: center;
             padding: 40px 20px;
@@ -554,21 +509,6 @@
             display: block;
             margin-bottom: 12px;
         }
-        .highlight-number {
-            font-weight: 700;
-            font-size: 1.1em;
-        }
-        .text-success {
-            color: var(--success);
-        }
-        .text-danger {
-            color: var(--danger);
-        }
-        .text-warning {
-            color: var(--warning);
-        }
-
-        /* Modal simples para confirmação */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -605,8 +545,6 @@
     </style>
 </head>
 <body>
-
-    <!-- Header -->
     <div class="header">
         <div class="logo">
             <span class="icon">⚖️</span>
@@ -618,7 +556,6 @@
         </div>
     </div>
 
-    <!-- Navigation -->
     <div class="nav-tabs" id="navTabs">
         <button class="nav-tab active" data-tab="dashboard">📊 Dashboard</button>
         <button class="nav-tab" data-tab="novaPesagem">➕ Nova Pesagem</button>
@@ -626,12 +563,15 @@
         <button class="nav-tab" data-tab="cadastros">⚙️ Cadastros</button>
     </div>
 
-    <!-- Main Content -->
     <div class="main-content">
-
         <!-- Dashboard -->
         <div class="tab-content active" id="tab-dashboard">
-            <h2 style="margin-bottom:16px;">🏭 Máquinas Monitoradas</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                <h2 style="margin:0;">🏭 Máquinas Monitoradas</h2>
+                <button class="btn btn-warning" id="btnLimparTurno" title="Registrar limpeza e início de novo turno">
+                    🧹 Limpar Turno
+                </button>
+            </div>
             <div class="card-grid" id="dashboardGrid">
                 <div class="empty-state">
                     <span class="empty-icon">📭</span>
@@ -669,19 +609,14 @@
                             <label for="selTurno">🕐 Turno *</label>
                             <select id="selTurno" required>
                                 <option value="">Selecione...</option>
-                                <option value="A">Turno A</option>
-                                <option value="B">Turno B</option>
-                                <option value="C">Turno C</option>
-                                <option value="D">Turno D</option>
-                                <option value="Matutino">Matutino</option>
-                                <option value="Vespertino">Vespertino</option>
-                                <option value="Noturno">Noturno</option>
+                                <option value="1">Turno 1</option>
+                                <option value="2">Turno 2</option>
+                                <option value="3">Turno 3</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label for="inputInspetor">👷 Inspetor *</label>
-                            <input type="text" id="inputInspetor" list="listaInspetores" placeholder="Nome do inspetor"
-                            required>
+                            <input type="text" id="inputInspetor" list="listaInspetores" placeholder="Nome do inspetor" required>
                             <datalist id="listaInspetores"></datalist>
                         </div>
                         <div class="form-group">
@@ -689,1023 +624,979 @@
                             <input type="number" id="inputCavidades" min="1" max="100" value="12" required>
                         </div>
                     </div>
-
-                    <!-- Limites do produto selecionado -->
-                    <div id="infoProdutoLimites"
-                    style="display:none; padding:10px 14px; background:#f0f9ff; border-radius:8px; margin-bottom:12px; font-size:0.9rem; border-left:4px solid #1a56db;">
-                    <strong>Limites do Produto:</strong> <span id="txtLimites"></span>
-                </div>
-
-                <!-- Grid de cavidades -->
-                <div class="form-group">
-                    <label>⚖️ Pesos por Cavidade (gramas)</label>
-                    <div class="cavidades-grid" id="cavidadesGrid">
-                        <!-- Gerado dinamicamente -->
-                    </div>
-                    <small style="color:#6b7280;">Preencha todos os pesos. Campos vazios não serão considerados no cálculo.</small>
-                </div>
-
-                <!-- Estatísticas ao vivo -->
-                <div class="stats-live" id="statsLive">
-                    <div class="stat-item">
-                        <div class="stat-value" id="statMedia">-</div>
-                        <div class="stat-label">Média (g)</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-value" id="statMax">-</div>
-                        <div class="stat-label">Peso Máximo</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-value" id="statMin">-</div>
-                        <div class="stat-label">Peso Mínimo</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-value" id="statPreenchidos">0</div>
-                        <div class="stat-label">Preenchidos</div>
-                    </div>
-                    <div class="stat-item limits" id="statLimitsContainer" style="display:none;">
-                        <div class="stat-value" id="statLimits">-</div>
-                        <div class="stat-label">Faixa Aceitável</div>
-                    </div>
-                    <div class="stat-item" id="statStatusContainer" style="display:none;">
-                        <div class="stat-value" id="statStatus">-</div>
-                        <div class="stat-label">Status</div>
-                    </div>
-                </div>
-
-                <button type="submit" class="btn btn-success" style="margin-top:16px; font-size:1rem; padding:12px 28px;">
-                    💾 Salvar Pesagem
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Histórico -->
-    <div class="tab-content" id="tab-historico">
-        <h2 style="margin-bottom:12px;">📋 Histórico de Pesagens</h2>
-        <div class="filtros-bar">
-            <div class="form-group">
-                <label>📅 Data Início</label>
-                <input type="date" id="filtroDataInicio">
-            </div>
-            <div class="form-group">
-                <label>📅 Data Fim</label>
-                <input type="date" id="filtroDataFim">
-            </div>
-            <div class="form-group">
-                <label>🏗️ Máquina</label>
-                <select id="filtroMaquina">
-                    <option value="">Todas</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>📦 Produto</label>
-                <select id="filtroProduto">
-                    <option value="">Todos</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>👷 Inspetor</label>
-                <input type="text" id="filtroInspetor" placeholder="Nome...">
-            </div>
-            <div class="form-group" style="display:flex;align-items:flex-end;">
-                <button class="btn btn-primary" id="btnFiltrar">🔍 Filtrar</button>
-                <button class="btn btn-outline" id="btnLimparFiltros" style="margin-left:6px;">🗑️ Limpar</button>
-            </div>
-        </div>
-        <div class="card" style="padding:0;overflow:hidden;">
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th></th>
-                            <th>Data/Hora</th>
-                            <th>Máquina</th>
-                            <th>Produto</th>
-                            <th>Ciclo</th>
-                            <th>Turno</th>
-                            <th>Inspetor</th>
-                            <th>Cavidades</th>
-                            <th>Média (g)</th>
-                            <th>Máx (g)</th>
-                            <th>Mín (g)</th>
-                            <th>Status</th>
-                            <th>Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody id="historicoTableBody">
-                        <tr>
-                            <td colspan="13" style="text-align:center;padding:30px;color:#9ca3af;">
-                                Nenhuma pesagem encontrada.
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        <div style="margin-top:12px;text-align:right;color:var(--text-secondary);">
-            <span id="totalRegistros">0</span> registro(s) encontrado(s)
-        </div>
-    </div>
-
-    <!-- Cadastros -->
-    <div class="tab-content" id="tab-cadastros">
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
-            <!-- Máquinas -->
-            <div class="card">
-                <div class="card-header">🏗️ Gerenciar Máquinas</div>
-                <div class="form-group">
-                    <label>Nome da Máquina</label>
-                    <div style="display:flex;gap:8px;">
-                        <input type="text" id="inputNovaMaquina" placeholder="Ex: Injetora 01">
-                        <button class="btn btn-primary btn-sm" id="btnAddMaquina">Adicionar</button>
-                    </div>
-                </div>
-                <div id="listaMaquinas" style="margin-top:12px;">
-                    <p style="color:#9ca3af;">Nenhuma máquina cadastrada.</p>
-                </div>
-            </div>
-
-            <!-- Produtos -->
-            <div class="card">
-                <div class="card-header">📦 Gerenciar Produtos</div>
-                <div class="form-group">
-                    <label>Nome do Produto</label>
-                    <input type="text" id="inputNomeProduto" placeholder="Ex: Tampa Plástica">
-                </div>
-                <div class="form-row" style="grid-template-columns:1fr 1fr;">
-                    <div class="form-group">
-                        <label>Peso Médio Mínimo (g)</label>
-                        <input type="number" id="inputPesoMin" step="0.001" placeholder="Ex: 9.500">
+                    <div id="infoProdutoLimites" style="display:none; padding:10px 14px; background:#f0f9ff; border-radius:8px; margin-bottom:12px; font-size:0.9rem; border-left:4px solid #1a56db;">
+                        <strong>Limites do Produto:</strong> <span id="txtLimites"></span>
                     </div>
                     <div class="form-group">
-                        <label>Peso Médio Máximo (g)</label>
-                        <input type="number" id="inputPesoMax" step="0.001" placeholder="Ex: 10.500">
+                        <label>⚖️ Pesos por Cavidade (gramas)</label>
+                        <div class="cavidades-grid" id="cavidadesGrid"></div>
+                        <small style="color:#6b7280;">Preencha os pesos desejados. Campos vazios serão ignorados no cálculo.</small>
+                    </div>
+                    <div class="stats-live" id="statsLive">
+                        <div class="stat-item">
+                            <div class="stat-value" id="statMedia">-</div>
+                            <div class="stat-label">Média (g)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="statMax">-</div>
+                            <div class="stat-label">Peso Máximo</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="statMin">-</div>
+                            <div class="stat-label">Peso Mínimo</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="statPreenchidos">0</div>
+                            <div class="stat-label">Preenchidos</div>
+                        </div>
+                        <div class="stat-item limits" id="statLimitsContainer" style="display:none;">
+                            <div class="stat-value" id="statLimits">-</div>
+                            <div class="stat-label">Faixa Aceitável</div>
+                        </div>
+                        <div class="stat-item" id="statStatusContainer" style="display:none;">
+                            <div class="stat-value" id="statStatus">-</div>
+                            <div class="stat-label">Status</div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success" style="margin-top:16px; font-size:1rem; padding:12px 28px;">
+                        💾 Salvar Pesagem
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Histórico -->
+        <div class="tab-content" id="tab-historico">
+            <h2 style="margin-bottom:12px;">📋 Histórico de Pesagens e Limpezas</h2>
+            <div class="filtros-bar">
+                <div class="form-group">
+                    <label>📅 Data Início</label>
+                    <input type="date" id="filtroDataInicio">
+                </div>
+                <div class="form-group">
+                    <label>📅 Data Fim</label>
+                    <input type="date" id="filtroDataFim">
+                </div>
+                <div class="form-group">
+                    <label>🏗️ Máquina</label>
+                    <select id="filtroMaquina">
+                        <option value="">Todas</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>📦 Produto</label>
+                    <select id="filtroProduto">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>👷 Inspetor / Responsável</label>
+                    <input type="text" id="filtroInspetor" placeholder="Nome...">
+                </div>
+                <div class="form-group" style="display:flex;align-items:flex-end;">
+                    <button class="btn btn-primary" id="btnFiltrar">🔍 Filtrar</button>
+                    <button class="btn btn-outline" id="btnLimparFiltros" style="margin-left:6px;">🗑️ Limpar</button>
+                </div>
+            </div>
+            <div class="card" style="padding:0;overflow:hidden;">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Data/Hora</th>
+                                <th>Máquina</th>
+                                <th>Produto / Ação</th>
+                                <th>Ciclo</th>
+                                <th>Turno</th>
+                                <th>Inspetor / Resp.</th>
+                                <th>Cavidades</th>
+                                <th>Média (g)</th>
+                                <th>Máx (g)</th>
+                                <th>Mín (g)</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historicoTableBody">
+                            <tr>
+                                <td colspan="13" style="text-align:center;padding:30px;color:#9ca3af;">
+                                    Nenhuma pesagem encontrada.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div style="margin-top:12px;text-align:right;color:var(--text-secondary);">
+                <span id="totalRegistros">0</span> registro(s) encontrado(s)
+            </div>
+        </div>
+
+        <!-- Cadastros -->
+        <div class="tab-content" id="tab-cadastros">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+                <div class="card">
+                    <div class="card-header">🏗️ Gerenciar Máquinas</div>
+                    <div class="form-group">
+                        <label>Nome da Máquina</label>
+                        <div style="display:flex;gap:8px;">
+                            <input type="text" id="inputNovaMaquina" placeholder="Ex: Injetora 01">
+                            <button class="btn btn-primary btn-sm" id="btnAddMaquina">Adicionar</button>
+                        </div>
+                    </div>
+                    <div id="listaMaquinas" style="margin-top:12px;">
+                        <p style="color:#9ca3af;">Nenhuma máquina cadastrada.</p>
                     </div>
                 </div>
-                <button class="btn btn-primary btn-sm" id="btnAddProduto">Adicionar Produto</button>
-                <div id="listaProdutos" style="margin-top:12px;">
-                    <p style="color:#9ca3af;">Nenhum produto cadastrado.</p>
+                <div class="card">
+                    <div class="card-header">📦 Gerenciar Produtos</div>
+                    <div class="form-group">
+                        <label>Nome do Produto</label>
+                        <input type="text" id="inputNomeProduto" placeholder="Ex: Tampa Plástica">
+                    </div>
+                    <div class="form-row" style="grid-template-columns:1fr 1fr;">
+                        <div class="form-group">
+                            <label>Peso Médio Mínimo (g)</label>
+                            <input type="number" id="inputPesoMin" step="0.001" placeholder="Ex: 9.500">
+                        </div>
+                        <div class="form-group">
+                            <label>Peso Médio Máximo (g)</label>
+                            <input type="number" id="inputPesoMax" step="0.001" placeholder="Ex: 10.500">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" id="btnAddProduto">Adicionar Produto</button>
+                    <div id="listaProdutos" style="margin-top:12px;">
+                        <p style="color:#9ca3af;">Nenhum produto cadastrado.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Toast -->
-<div class="toast" id="toast"></div>
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
 
-<!-- Modal de confirmação para exclusão -->
-<div class="modal-overlay" id="modalConfirm">
-    <div class="modal">
-        <h3>⚠️ Confirmar Exclusão</h3>
-        <p id="modalText">Tem certeza que deseja excluir este registro?</p>
-        <div class="modal-actions">
-            <button class="btn btn-danger btn-sm" id="btnConfirmDelete">Sim, Excluir</button>
-            <button class="btn btn-outline btn-sm" id="btnCancelDelete">Cancelar</button>
+    <!-- Modal de exclusão -->
+    <div class="modal-overlay" id="modalConfirm">
+        <div class="modal">
+            <h3>⚠️ Confirmar Exclusão</h3>
+            <p id="modalText">Tem certeza que deseja excluir este registro?</p>
+            <div class="modal-actions">
+                <button class="btn btn-danger btn-sm" id="btnConfirmDelete">Sim, Excluir</button>
+                <button class="btn btn-outline btn-sm" id="btnCancelDelete">Cancelar</button>
+            </div>
         </div>
     </div>
-</div>
 
-<script>
-    (function() {
-        // ==================== CONSTANTES ====================
-        const STORAGE_MAQUINAS = 'pesagem_sistema_maquinas';
-        const STORAGE_PRODUTOS = 'pesagem_sistema_produtos';
-        const STORAGE_PESAGENS = 'pesagem_sistema_pesagens';
+    <!-- Modal de limpeza de turno -->
+    <div class="modal-overlay" id="modalLimparTurno">
+        <div class="modal">
+            <h3>🧹 Registrar Limpeza de Turno</h3>
+            <p style="margin-bottom: 12px; color: var(--text-secondary);">Informe o nome do responsável pela limpeza para iniciar um novo turno.</p>
+            <div class="form-group" style="text-align: left;">
+                <label for="inputResponsavelLimpeza">👷 Responsável pela limpeza *</label>
+                <input type="text" id="inputResponsavelLimpeza" placeholder="Nome do responsável" required>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-warning btn-sm" id="btnConfirmLimpeza">✅ Registrar Limpeza</button>
+                <button class="btn btn-outline btn-sm" id="btnCancelLimpeza">Cancelar</button>
+            </div>
+        </div>
+    </div>
 
-        // ==================== ESTADO ====================
-        let maquinas = [];
-        let produtos = [];
-        let pesagens = [];
-        let itemParaExcluir = null; // {tipo, id}
+    <script>
+        (function() {
+            // Armazenamento
+            const STORAGE_MAQUINAS = 'pesagem_sistema_maquinas';
+            const STORAGE_PRODUTOS = 'pesagem_sistema_produtos';
+            const STORAGE_PESAGENS = 'pesagem_sistema_pesagens';
 
-        // ==================== ELEMENTOS DOM ====================
-        const $ = (sel) => document.querySelector(sel);
-        const $$ = (sel) => document.querySelectorAll(sel);
+            let maquinas = [];
+            let produtos = [];
+            let pesagens = [];
 
-        // Tabs
-        const navTabs = $('#navTabs');
-        const allTabContents = $$('.tab-content');
+            // Helpers DOM
+            const $ = (sel) => document.querySelector(sel);
+            const $$ = (sel) => document.querySelectorAll(sel);
 
-        // Dashboard
-        const dashboardGrid = $('#dashboardGrid');
-        const headerDate = $('#headerDate');
-        const headerPesagensHoje = $('#headerPesagensHoje');
+            // Navegação
+            const navTabs = $('#navTabs');
+            const allTabContents = $$('.tab-content');
 
-        // Nova Pesagem
-        const formPesagem = $('#formPesagem');
-        const selMaquina = $('#selMaquina');
-        const selProduto = $('#selProduto');
-        const inputCiclo = $('#inputCiclo');
-        const selTurno = $('#selTurno');
-        const inputInspetor = $('#inputInspetor');
-        const listaInspetores = $('#listaInspetores');
-        const inputCavidades = $('#inputCavidades');
-        const cavidadesGrid = $('#cavidadesGrid');
-        const infoProdutoLimites = $('#infoProdutoLimites');
-        const txtLimites = $('#txtLimites');
-        const statsLive = $('#statsLive');
-        const statMedia = $('#statMedia');
-        const statMax = $('#statMax');
-        const statMin = $('#statMin');
-        const statPreenchidos = $('#statPreenchidos');
-        const statLimitsContainer = $('#statLimitsContainer');
-        const statLimits = $('#statLimits');
-        const statStatusContainer = $('#statStatusContainer');
-        const statStatus = $('#statStatus');
+            // Dashboard
+            const dashboardGrid = $('#dashboardGrid');
+            const btnLimparTurno = $('#btnLimparTurno');
+            const modalLimparTurno = $('#modalLimparTurno');
+            const inputResponsavelLimpeza = $('#inputResponsavelLimpeza');
+            const btnConfirmLimpeza = $('#btnConfirmLimpeza');
+            const btnCancelLimpeza = $('#btnCancelLimpeza');
 
-        // Histórico
-        const historicoTableBody = $('#historicoTableBody');
-        const totalRegistros = $('#totalRegistros');
-        const filtroDataInicio = $('#filtroDataInicio');
-        const filtroDataFim = $('#filtroDataFim');
-        const filtroMaquina = $('#filtroMaquina');
-        const filtroProduto = $('#filtroProduto');
-        const filtroInspetor = $('#filtroInspetor');
-        const btnFiltrar = $('#btnFiltrar');
-        const btnLimparFiltros = $('#btnLimparFiltros');
+            // Header
+            const headerDate = $('#headerDate');
+            const headerPesagensHoje = $('#headerPesagensHoje');
 
-        // Cadastros
-        const inputNovaMaquina = $('#inputNovaMaquina');
-        const btnAddMaquina = $('#btnAddMaquina');
-        const listaMaquinas = $('#listaMaquinas');
-        const inputNomeProduto = $('#inputNomeProduto');
-        const inputPesoMin = $('#inputPesoMin');
-        const inputPesoMax = $('#inputPesoMax');
-        const btnAddProduto = $('#btnAddProduto');
-        const listaProdutos = $('#listaProdutos');
+            // Formulário
+            const formPesagem = $('#formPesagem');
+            const selMaquina = $('#selMaquina');
+            const selProduto = $('#selProduto');
+            const inputCiclo = $('#inputCiclo');
+            const selTurno = $('#selTurno');
+            const inputInspetor = $('#inputInspetor');
+            const listaInspetores = $('#listaInspetores');
+            const inputCavidades = $('#inputCavidades');
+            const cavidadesGrid = $('#cavidadesGrid');
+            const infoProdutoLimites = $('#infoProdutoLimites');
+            const txtLimites = $('#txtLimites');
+            const statMedia = $('#statMedia');
+            const statMax = $('#statMax');
+            const statMin = $('#statMin');
+            const statPreenchidos = $('#statPreenchidos');
+            const statLimitsContainer = $('#statLimitsContainer');
+            const statLimits = $('#statLimits');
+            const statStatusContainer = $('#statStatusContainer');
+            const statStatus = $('#statStatus');
 
-        // Toast
-        const toast = $('#toast');
+            // Histórico
+            const historicoTableBody = $('#historicoTableBody');
+            const totalRegistros = $('#totalRegistros');
+            const filtroDataInicio = $('#filtroDataInicio');
+            const filtroDataFim = $('#filtroDataFim');
+            const filtroMaquina = $('#filtroMaquina');
+            const filtroProduto = $('#filtroProduto');
+            const filtroInspetor = $('#filtroInspetor');
+            const btnFiltrar = $('#btnFiltrar');
+            const btnLimparFiltros = $('#btnLimparFiltros');
 
-        // Modal
-        const modalConfirm = $('#modalConfirm');
-        const modalText = $('#modalText');
-        const btnConfirmDelete = $('#btnConfirmDelete');
-        const btnCancelDelete = $('#btnCancelDelete');
+            // Cadastros
+            const inputNovaMaquina = $('#inputNovaMaquina');
+            const btnAddMaquina = $('#btnAddMaquina');
+            const listaMaquinas = $('#listaMaquinas');
+            const inputNomeProduto = $('#inputNomeProduto');
+            const inputPesoMin = $('#inputPesoMin');
+            const inputPesoMax = $('#inputPesoMax');
+            const btnAddProduto = $('#btnAddProduto');
+            const listaProdutos = $('#listaProdutos');
 
-        // ==================== PERSISTÊNCIA ====================
-        function carregarDados() {
-            try {
-                maquinas = JSON.parse(localStorage.getItem(STORAGE_MAQUINAS) || '[]');
-                produtos = JSON.parse(localStorage.getItem(STORAGE_PRODUTOS) || '[]');
-                pesagens = JSON.parse(localStorage.getItem(STORAGE_PESAGENS) || '[]');
-            } catch (e) {
-                maquinas = [];
-                produtos = [];
-                pesagens = [];
-            }
-        }
+            // Toast / Modal comum
+            const toast = $('#toast');
+            const modalConfirm = $('#modalConfirm');
+            const modalText = $('#modalText');
+            const btnConfirmDelete = $('#btnConfirmDelete');
+            const btnCancelDelete = $('#btnCancelDelete');
 
-        function salvarMaquinas() {
-            localStorage.setItem(STORAGE_MAQUINAS, JSON.stringify(maquinas));
-        }
-
-        function salvarProdutos() {
-            localStorage.setItem(STORAGE_PRODUTOS, JSON.stringify(produtos));
-        }
-
-        function salvarPesagens() {
-            localStorage.setItem(STORAGE_PESAGENS, JSON.stringify(pesagens));
-        }
-
-        function gerarId() {
-            return Date.now().toString(36) + Math.random().toString(36).substr(2, 6);
-        }
-
-        // ==================== TOAST ====================
-        let toastTimeout;
-
-        function mostrarToast(msg, tipo = '') {
-            clearTimeout(toastTimeout);
-            toast.textContent = msg;
-            toast.className = 'toast ' + tipo + ' show';
-            toastTimeout = setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2500);
-        }
-
-        // ==================== MODAL ====================
-        function mostrarModal(texto, callback) {
-            modalText.textContent = texto;
-            modalConfirm.classList.add('show');
-            btnConfirmDelete.onclick = () => {
-                modalConfirm.classList.remove('show');
-                if (callback) callback();
-            };
-            btnCancelDelete.onclick = () => {
-                modalConfirm.classList.remove('show');
-            };
-        }
-
-        // ==================== ATUALIZAR HEADER ====================
-        function atualizarHeader() {
-            const agora = new Date();
-            const options = { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' };
-            headerDate.textContent = agora.toLocaleDateString('pt-BR', options);
-            const hoje = new Date();
-            hoje.setHours(0, 0, 0, 0);
-            const amanha = new Date(hoje);
-            amanha.setDate(amanha.getDate() + 1);
-            const pesagensHoje = pesagens.filter(p => {
-                const d = new Date(p.dataHora);
-                return d >= hoje && d < amanha;
-            });
-            headerPesagensHoje.textContent = `📅 Hoje: ${pesagensHoje.length} pesagem(ns) registrada(s)`;
-        }
-
-        // ==================== ATUALIZAR SELECTS ====================
-        function atualizarSelectMaquinas() {
-            const selects = [selMaquina, filtroMaquina];
-            selects.forEach(sel => {
-                if (!sel) return;
-                const valAtual = sel.value;
-                sel.innerHTML = '<option value="">' + (sel === filtroMaquina ? 'Todas' : 'Selecione...') +
-                    '</option>';
-                maquinas.forEach(m => {
-                    sel.innerHTML += `<option value="${m}">${m}</option>`;
-                });
-                if (valAtual && maquinas.includes(valAtual)) sel.value = valAtual;
-            });
-        }
-
-        function atualizarSelectProdutos() {
-            const selects = [selProduto, filtroProduto];
-            selects.forEach(sel => {
-                if (!sel) return;
-                const valAtual = sel.value;
-                sel.innerHTML = '<option value="">' + (sel === filtroProduto ? 'Todos' : 'Selecione...') +
-                    '</option>';
-                produtos.forEach(p => {
-                    sel.innerHTML +=
-                        `<option value="${p.id}">${p.nome} (${p.pesoMedioMin}g - ${p.pesoMedioMax}g)</option>`;
-                });
-                if (valAtual && produtos.some(p => p.id === valAtual)) sel.value = valAtual;
-            });
-        }
-
-        function atualizarDatalistInspetores() {
-            const inspetoresSet = new Set();
-            pesagens.forEach(p => {
-                if (p.inspetor) inspetoresSet.add(p.inspetor);
-            });
-            listaInspetores.innerHTML = '';
-            inspetoresSet.forEach(i => {
-                listaInspetores.innerHTML += `<option value="${i}">`;
-            });
-        }
-
-        // ==================== DASHBOARD ====================
-        function renderDashboard() {
-            if (maquinas.length === 0) {
-                dashboardGrid.innerHTML = `
-                    <div class="empty-state" style="grid-column:1/-1;">
-                        <span class="empty-icon">📭</span>
-                        <p>Nenhuma máquina cadastrada.</p>
-                        <p>Vá em <strong>Cadastros</strong> para adicionar máquinas.</p>
-                    </div>`;
-                return;
+            /* ============ Persistência ============ */
+            function carregarDados() {
+                try {
+                    maquinas = JSON.parse(localStorage.getItem(STORAGE_MAQUINAS) || '[]');
+                    produtos = JSON.parse(localStorage.getItem(STORAGE_PRODUTOS) || '[]');
+                    pesagens = JSON.parse(localStorage.getItem(STORAGE_PESAGENS) || '[]');
+                } catch (e) {
+                    maquinas = [];
+                    produtos = [];
+                    pesagens = [];
+                }
             }
 
-            const hoje = new Date();
-            hoje.setHours(0, 0, 0, 0);
-            const amanha = new Date(hoje);
-            amanha.setDate(amanha.getDate() + 1);
+            function salvarMaquinas() { localStorage.setItem(STORAGE_MAQUINAS, JSON.stringify(maquinas)); }
 
-            dashboardGrid.innerHTML = maquinas.map(nomeMaquina => {
-                // Pesagens desta máquina (mais recente primeiro)
-                const pesagensMaquina = pesagens
-                    .filter(p => p.maquina === nomeMaquina)
-                    .sort((a, b) => new Date(b.dataHora) - new Date(a.dataHora));
+            function salvarProdutos() { localStorage.setItem(STORAGE_PRODUTOS, JSON.stringify(produtos)); }
 
-                const ultima = pesagensMaquina[0] || null;
-                const pesagensHoje = pesagensMaquina.filter(p => {
+            function salvarPesagens() { localStorage.setItem(STORAGE_PESAGENS, JSON.stringify(pesagens)); }
+
+            function gerarId() { return Date.now().toString(36) + Math.random().toString(36).substr(2, 6); }
+
+            /* ============ Toast e Modal ============ */
+            let toastTimeout;
+
+            function mostrarToast(msg, tipo = '') {
+                clearTimeout(toastTimeout);
+                toast.textContent = msg;
+                toast.className = 'toast ' + tipo + ' show';
+                toastTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
+            }
+
+            function mostrarModal(texto, callback) {
+                modalText.textContent = texto;
+                modalConfirm.classList.add('show');
+                btnConfirmDelete.onclick = () => {
+                    modalConfirm.classList.remove('show');
+                    if (callback) callback();
+                };
+                btnCancelDelete.onclick = () => modalConfirm.classList.remove('show');
+            }
+
+            function formatarTurno(turno) {
+                if (!turno) return '-';
+                return 'Turno ' + turno;
+            }
+
+            /* ============ Header ============ */
+            function atualizarHeader() {
+                const agora = new Date();
+                const options = { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' };
+                headerDate.textContent = agora.toLocaleDateString('pt-BR', options);
+                const hoje = new Date();
+                hoje.setHours(0, 0, 0, 0);
+                const amanha = new Date(hoje);
+                amanha.setDate(amanha.getDate() + 1);
+                const pesagensHoje = pesagens.filter(p => {
                     const d = new Date(p.dataHora);
-                    return d >= hoje && d < amanha;
+                    return d >= hoje && d < amanha && !p.tipoLimpeza;
                 });
+                headerPesagensHoje.textContent = `📅 Hoje: ${pesagensHoje.length} pesagem(ns) registrada(s)`;
+            }
 
-                let statusClass = 'none';
-                let statusText = 'Sem pesagens';
-                let borderClass = 'no-pesagem';
+            /* ============ Selects ============ */
+            function atualizarSelectMaquinas() {
+                const selects = [selMaquina, filtroMaquina];
+                selects.forEach(sel => {
+                    if (!sel) return;
+                    const valAtual = sel.value;
+                    sel.innerHTML = '<option value="">' + (sel === filtroMaquina ? 'Todas' : 'Selecione...') +
+                        '</option>';
+                    maquinas.forEach(m => sel.innerHTML += `<option value="${m}">${m}</option>`);
+                    if (valAtual && maquinas.includes(valAtual)) sel.value = valAtual;
+                });
+            }
 
-                if (ultima) {
-                    const media = ultima.media;
-                    const minOk = ultima.produtoPesoMedioMin;
-                    const maxOk = ultima.produtoPesoMedioMax;
-                    if (media >= minOk && media <= maxOk) {
-                        statusClass = 'ok';
-                        statusText = '✅ Dentro dos limites';
-                        borderClass = 'status-ok';
-                    } else if (media < minOk) {
-                        statusClass = 'danger';
-                        statusText = '⚠️ Abaixo do mínimo';
-                        borderClass = 'status-danger';
-                    } else {
-                        statusClass = 'warning';
-                        statusText = '⚠️ Acima do máximo';
-                        borderClass = 'status-warning';
+            function atualizarSelectProdutos() {
+                const selects = [selProduto, filtroProduto];
+                selects.forEach(sel => {
+                    if (!sel) return;
+                    const valAtual = sel.value;
+                    sel.innerHTML = '<option value="">' + (sel === filtroProduto ? 'Todos' : 'Selecione...') +
+                        '</option>';
+                    produtos.forEach(p => sel.innerHTML +=
+                        `<option value="${p.id}">${p.nome} (${p.pesoMedioMin}g - ${p.pesoMedioMax}g)</option>`);
+                    if (valAtual && produtos.some(p => p.id === valAtual)) sel.value = valAtual;
+                });
+            }
+
+            function atualizarDatalistInspetores() {
+                const inspetoresSet = new Set();
+                pesagens.forEach(p => { if (p.inspetor && !p.tipoLimpeza) inspetoresSet.add(p.inspetor); });
+                listaInspetores.innerHTML = '';
+                inspetoresSet.forEach(i => listaInspetores.innerHTML += `<option value="${i}">`);
+            }
+
+            /* ============ Dashboard (com verificação de limpeza) ============ */
+            function obterUltimaLimpeza() {
+                const limpezas = pesagens.filter(p => p.tipoLimpeza);
+                if (limpezas.length === 0) return null;
+                limpezas.sort((a, b) => new Date(b.dataHora) - new Date(a.dataHora));
+                return limpezas[0];
+            }
+
+            function renderDashboard() {
+                if (maquinas.length === 0) {
+                    dashboardGrid.innerHTML =
+                        `<div class="empty-state" style="grid-column:1/-1;"><span class="empty-icon">📭</span><p>Nenhuma máquina cadastrada.</p><p>Vá em <strong>Cadastros</strong> para adicionar máquinas.</p></div>`;
+                    return;
+                }
+                const hoje = new Date();
+                hoje.setHours(0, 0, 0, 0);
+                const amanha = new Date(hoje);
+                amanha.setDate(amanha.getDate() + 1);
+                const ultimaLimpeza = obterUltimaLimpeza();
+
+                dashboardGrid.innerHTML = maquinas.map(nomeMaquina => {
+                    // Pesagens normais da máquina (ordem decrescente)
+                    const pesagensMaquina = pesagens
+                        .filter(p => p.maquina === nomeMaquina && !p.tipoLimpeza)
+                        .sort((a, b) => new Date(b.dataHora) - new Date(a.dataHora));
+                    const ultimaPesagem = pesagensMaquina[0] || null;
+                    const pesagensHoje = pesagensMaquina.filter(p => {
+                        const d = new Date(p.dataHora);
+                        return d >= hoje && d < amanha;
+                    });
+
+                    // Verifica se houve limpeza depois da última pesagem (ou se nunca houve pesagem)
+                    const maquinaLimpa = ultimaLimpeza &&
+                        (!ultimaPesagem || new Date(ultimaLimpeza.dataHora) > new Date(ultimaPesagem
+                            .dataHora));
+
+                    if (maquinaLimpa) {
+                        const dataLimpeza = new Date(ultimaLimpeza.dataHora);
+                        return `
+                        <div class="card machine-card status-clean">
+                            <div class="machine-name">🏗️ ${nomeMaquina}</div>
+                            <div class="last-info">
+                                <strong>🧹 Máquina limpa em:</strong> ${dataLimpeza.toLocaleString('pt-BR')}<br>
+                                <strong>Responsável:</strong> ${ultimaLimpeza.responsavel || '-'}<br>
+                                <em>Aguardando nova pesagem do turno.</em>
+                            </div>
+                            <span class="status-badge info">🧹 Limpo</span>
+                            <div class="pesagens-hoje">📅 Pesagens hoje: <strong>${pesagensHoje.length}</strong></div>
+                            <button class="btn btn-primary btn-sm btn-pesar" data-maquina="${nomeMaquina}">➕ Nova Pesagem</button>
+                        </div>`;
                     }
-                }
 
-                let ultimaInfo = 'Nenhuma pesagem registrada';
-                if (ultima) {
-                    const dataUltima = new Date(ultima.dataHora);
-                    ultimaInfo = `
-                        <strong>Última:</strong> ${dataUltima.toLocaleString('pt-BR')}<br>
-                        <strong>Produto:</strong> ${ultima.produtoNome}<br>
-                        <strong>Média:</strong> ${ultima.media.toFixed(3)}g
-                        (Limite: ${ultima.produtoPesoMedioMin.toFixed(2)}g - ${ultima.produtoPesoMedioMax.toFixed(2)}g)<br>
-                        <strong>Inspetor:</strong> ${ultima.inspetor} | <strong>Turno:</strong> ${ultima.turno}
-                    `;
-                }
-
-                return `
+                    // Comportamento normal (sem limpeza recente)
+                    let statusClass = 'none',
+                        statusText = 'Sem pesagens',
+                        borderClass = 'no-pesagem';
+                    if (ultimaPesagem) {
+                        const media = ultimaPesagem.media,
+                            minOk = ultimaPesagem.produtoPesoMedioMin,
+                            maxOk = ultimaPesagem.produtoPesoMedioMax;
+                        if (media >= minOk && media <= maxOk) {
+                            statusClass = 'ok';
+                            statusText = '✅ Dentro dos limites';
+                            borderClass = 'status-ok';
+                        } else if (media < minOk) {
+                            statusClass = 'danger';
+                            statusText = '⚠️ Abaixo do mínimo';
+                            borderClass = 'status-danger';
+                        } else {
+                            statusClass = 'warning';
+                            statusText = '⚠️ Acima do máximo';
+                            borderClass = 'status-warning';
+                        }
+                    }
+                    let ultimaInfo = 'Nenhuma pesagem registrada';
+                    if (ultimaPesagem) {
+                        const dataUltima = new Date(ultimaPesagem.dataHora);
+                        ultimaInfo =
+                            `<strong>Última:</strong> ${dataUltima.toLocaleString('pt-BR')}<br><strong>Produto:</strong> ${ultimaPesagem.produtoNome}<br><strong>Média:</strong> ${ultimaPesagem.media.toFixed(3)}g (Limite: ${ultimaPesagem.produtoPesoMedioMin.toFixed(2)}g - ${ultimaPesagem.produtoPesoMedioMax.toFixed(2)}g)<br><strong>Inspetor:</strong> ${ultimaPesagem.inspetor} | <strong>Turno:</strong> ${formatarTurno(ultimaPesagem.turno)}`;
+                    }
+                    return `
                     <div class="card machine-card ${borderClass}">
                         <div class="machine-name">🏗️ ${nomeMaquina}</div>
                         <div class="last-info">${ultimaInfo}</div>
                         <span class="status-badge ${statusClass}">${statusText}</span>
                         <div class="pesagens-hoje">📅 Pesagens hoje: <strong>${pesagensHoje.length}</strong></div>
-                        <button class="btn btn-primary btn-sm btn-pesar" data-maquina="${nomeMaquina}">
-                            ➕ Nova Pesagem
-                        </button>
-                    </div>
-                `;
-            }).join('');
-
-            // Adicionar eventos aos botões "Nova Pesagem"
-            dashboardGrid.querySelectorAll('.btn-pesar').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const maq = btn.dataset.maquina;
-                    mudarTab('novaPesagem');
-                    selMaquina.value = maq;
-                    atualizarCavidadesGrid();
-                });
-            });
-        }
-
-        // ==================== CAVIDADES GRID ====================
-        function atualizarCavidadesGrid() {
-            const num = parseInt(inputCavidades.value) || 12;
-            if (num < 1) inputCavidades.value = 1;
-            if (num > 100) inputCavidades.value = 100;
-            const n = Math.max(1, Math.min(100, num));
-            inputCavidades.value = n;
-
-            let html = '';
-            for (let i = 1; i <= n; i++) {
-                html += `
-                    <div>
-                        <span class="cavidade-label">Cav. ${i}</span>
-                        <input type="number" step="0.001" class="cavidade-input" data-cavidade="${i}"
-                               placeholder="0.000" min="0">
+                        <button class="btn btn-primary btn-sm btn-pesar" data-maquina="${nomeMaquina}">➕ Nova Pesagem</button>
                     </div>`;
+                }).join('');
+
+                dashboardGrid.querySelectorAll('.btn-pesar').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        mudarTab('novaPesagem');
+                        selMaquina.value = btn.dataset.maquina;
+                        atualizarCavidadesGrid();
+                    });
+                });
             }
-            cavidadesGrid.innerHTML = html;
 
-            // Adicionar event listeners
-            cavidadesGrid.querySelectorAll('.cavidade-input').forEach(input => {
-                input.addEventListener('input', atualizarEstatisticas);
-            });
-
-            atualizarEstatisticas();
-        }
-
-        function obterPesosCavidades() {
-            const inputs = cavidadesGrid.querySelectorAll('.cavidade-input');
-            const pesos = [];
-            inputs.forEach(inp => {
-                const val = parseFloat(inp.value);
-                if (!isNaN(val) && inp.value.trim() !== '') {
-                    pesos.push(val);
+            /* ============ Cavidades e estatísticas ============ */
+            function atualizarCavidadesGrid() {
+                const num = parseInt(inputCavidades.value) || 12;
+                if (num < 1) inputCavidades.value = 1;
+                if (num > 100) inputCavidades.value = 100;
+                const n = Math.max(1, Math.min(100, num));
+                inputCavidades.value = n;
+                let html = '';
+                for (let i = 1; i <= n; i++) {
+                    html +=
+                        `<div><span class="cavidade-label">Cav. ${i}</span><input type="number" step="0.001" class="cavidade-input" data-cavidade="${i}" placeholder="0.000" min="0"></div>`;
                 }
-            });
-            return pesos;
-        }
-
-        function atualizarEstatisticas() {
-            const pesos = obterPesosCavidades();
-            const totalCavidades = parseInt(inputCavidades.value) || 12;
-            const preenchidos = pesos.length;
-
-            statPreenchidos.textContent = `${preenchidos}/${totalCavidades}`;
-
-            if (pesos.length > 0) {
-                const soma = pesos.reduce((a, b) => a + b, 0);
-                const media = soma / pesos.length;
-                const max = Math.max(...pesos);
-                const min = Math.min(...pesos);
-
-                statMedia.textContent = media.toFixed(3);
-                statMax.textContent = max.toFixed(3);
-                statMin.textContent = min.toFixed(3);
-            } else {
-                statMedia.textContent = '-';
-                statMax.textContent = '-';
-                statMin.textContent = '-';
+                cavidadesGrid.innerHTML = html;
+                cavidadesGrid.querySelectorAll('.cavidade-input').forEach(inp => inp.addEventListener('input',
+                    atualizarEstatisticas));
+                atualizarEstatisticas();
             }
 
-            // Verificar limites do produto selecionado
-            const produtoId = selProduto.value;
-            if (produtoId && pesos.length > 0) {
-                const produto = produtos.find(p => p.id === produtoId);
-                if (produto) {
-                    statLimitsContainer.style.display = '';
-                    statLimits.textContent = `${produto.pesoMedioMin.toFixed(2)}g - ${produto.pesoMedioMax.toFixed(2)}g`;
-                    statStatusContainer.style.display = '';
+            function obterPesosCavidades() {
+                const inputs = cavidadesGrid.querySelectorAll('.cavidade-input');
+                const pesos = [];
+                inputs.forEach(inp => {
+                    const val = parseFloat(inp.value);
+                    if (!isNaN(val) && inp.value.trim() !== '') pesos.push(val);
+                });
+                return pesos;
+            }
 
-                    const media = pesos.reduce((a, b) => a + b, 0) / pesos.length;
-                    if (media >= produto.pesoMedioMin && media <= produto.pesoMedioMax) {
-                        statStatus.textContent = '✅ OK';
-                        statStatusContainer.className = 'stat-item status-ok';
-                    } else if (media < produto.pesoMedioMin) {
-                        statStatus.textContent = '⚠️ ABAIXO';
-                        statStatusContainer.className = 'stat-item status-danger';
+            function atualizarEstatisticas() {
+                const pesos = obterPesosCavidades();
+                const totalCavidades = parseInt(inputCavidades.value) || 12;
+                const preenchidos = pesos.length;
+                statPreenchidos.textContent = `${preenchidos}/${totalCavidades}`;
+                if (pesos.length > 0) {
+                    const soma = pesos.reduce((a, b) => a + b, 0);
+                    const media = soma / pesos.length;
+                    statMedia.textContent = media.toFixed(3);
+                    statMax.textContent = Math.max(...pesos).toFixed(3);
+                    statMin.textContent = Math.min(...pesos).toFixed(3);
+                } else {
+                    statMedia.textContent = '-';
+                    statMax.textContent = '-';
+                    statMin.textContent = '-';
+                }
+                const produtoId = selProduto.value;
+                if (produtoId && pesos.length > 0) {
+                    const produto = produtos.find(p => p.id === produtoId);
+                    if (produto) {
+                        statLimitsContainer.style.display = '';
+                        statLimits.textContent = `${produto.pesoMedioMin.toFixed(2)}g - ${produto.pesoMedioMax.toFixed(2)}g`;
+                        statStatusContainer.style.display = '';
+                        const media = pesos.reduce((a, b) => a + b, 0) / pesos.length;
+                        if (media >= produto.pesoMedioMin && media <= produto.pesoMedioMax) {
+                            statStatus.textContent = '✅ OK';
+                            statStatusContainer.className = 'stat-item status-ok';
+                        } else if (media < produto.pesoMedioMin) {
+                            statStatus.textContent = '⚠️ ABAIXO';
+                            statStatusContainer.className = 'stat-item status-danger';
+                        } else {
+                            statStatus.textContent = '⚠️ ACIMA';
+                            statStatusContainer.className = 'stat-item status-danger';
+                        }
                     } else {
-                        statStatus.textContent = '⚠️ ACIMA';
-                        statStatusContainer.className = 'stat-item status-danger';
+                        statLimitsContainer.style.display = 'none';
+                        statStatusContainer.style.display = 'none';
                     }
+                } else if (produtoId && pesos.length === 0) {
+                    const produto = produtos.find(p => p.id === produtoId);
+                    if (produto) {
+                        statLimitsContainer.style.display = '';
+                        statLimits.textContent = `${produto.pesoMedioMin.toFixed(2)}g - ${produto.pesoMedioMax.toFixed(2)}g`;
+                    } else {
+                        statLimitsContainer.style.display = 'none';
+                    }
+                    statStatusContainer.style.display = 'none';
                 } else {
                     statLimitsContainer.style.display = 'none';
                     statStatusContainer.style.display = 'none';
                 }
-            } else if (produtoId && pesos.length === 0) {
-                const produto = produtos.find(p => p.id === produtoId);
-                if (produto) {
-                    statLimitsContainer.style.display = '';
-                    statLimits.textContent =
-                        `${produto.pesoMedioMin.toFixed(2)}g - ${produto.pesoMedioMax.toFixed(2)}g`;
-                } else {
-                    statLimitsContainer.style.display = 'none';
-                }
-                statStatusContainer.style.display = 'none';
-            } else {
-                statLimitsContainer.style.display = 'none';
-                statStatusContainer.style.display = 'none';
             }
-        }
 
-        // ==================== INFO PRODUTO ====================
-        function atualizarInfoProduto() {
-            const produtoId = selProduto.value;
-            if (produtoId) {
-                const produto = produtos.find(p => p.id === produtoId);
-                if (produto) {
-                    infoProdutoLimites.style.display = '';
-                    txtLimites.textContent =
-                        `Média entre ${produto.pesoMedioMin.toFixed(3)}g e ${produto.pesoMedioMax.toFixed(3)}g`;
+            function atualizarInfoProduto() {
+                const produtoId = selProduto.value;
+                if (produtoId) {
+                    const produto = produtos.find(p => p.id === produtoId);
+                    if (produto) {
+                        infoProdutoLimites.style.display = '';
+                        txtLimites.textContent =
+                            `Média entre ${produto.pesoMedioMin.toFixed(3)}g e ${produto.pesoMedioMax.toFixed(3)}g`;
+                    } else {
+                        infoProdutoLimites.style.display = 'none';
+                    }
                 } else {
                     infoProdutoLimites.style.display = 'none';
                 }
-            } else {
+                atualizarEstatisticas();
+            }
+
+            /* ============ Salvar pesagem ============ */
+            function salvarPesagem(e) {
+                e.preventDefault();
+                const maquina = selMaquina.value;
+                const produtoId = selProduto.value;
+                const ciclo = inputCiclo.value.trim();
+                const turno = selTurno.value;
+                const inspetor = inputInspetor.value.trim();
+                const numCavidadesTotal = parseInt(inputCavidades.value);
+
+                if (!maquina) { mostrarToast('Selecione uma máquina!', 'error'); return; }
+                if (!produtoId) { mostrarToast('Selecione um produto!', 'error'); return; }
+                if (!turno) { mostrarToast('Selecione o turno!', 'error'); return; }
+                if (!inspetor) { mostrarToast('Informe o nome do inspetor!', 'error'); return; }
+                if (!numCavidadesTotal || numCavidadesTotal < 1) { mostrarToast('Número de cavidades inválido!',
+                        'error'); return; }
+
+                const produto = produtos.find(p => p.id === produtoId);
+                if (!produto) { mostrarToast('Produto não encontrado!', 'error'); return; }
+
+                const inputsCav = cavidadesGrid.querySelectorAll('.cavidade-input');
+                const cavidades = [];
+                inputsCav.forEach(inp => {
+                    const num = parseInt(inp.dataset.cavidade);
+                    const val = parseFloat(inp.value);
+                    if (!isNaN(val) && inp.value.trim() !== '') cavidades.push({ num, peso: val });
+                });
+
+                if (cavidades.length === 0) {
+                    mostrarToast('Preencha pelo menos um peso de cavidade!', 'error');
+                    return;
+                }
+
+                const pesos = cavidades.map(c => c.peso);
+                const media = pesos.reduce((a, b) => a + b, 0) / pesos.length;
+                const pesoMax = Math.max(...pesos);
+                const pesoMin = Math.min(...pesos);
+
+                const novaPesagem = {
+                    id: gerarId(),
+                    tipoLimpeza: false,
+                    maquina,
+                    produtoId: produto.id,
+                    produtoNome: produto.nome,
+                    produtoPesoMedioMin: produto.pesoMedioMin,
+                    produtoPesoMedioMax: produto.pesoMedioMax,
+                    ciclo,
+                    turno,
+                    inspetor,
+                    dataHora: new Date().toISOString(),
+                    numCavidades: numCavidadesTotal,
+                    cavidades,
+                    media,
+                    pesoMax,
+                    pesoMin,
+                };
+
+                pesagens.push(novaPesagem);
+                salvarPesagens();
+                atualizarDatalistInspetores();
+                atualizarHeader();
+                renderDashboard();
+                renderHistorico();
+
+                const statusMedia = (media >= produto.pesoMedioMin && media <= produto.pesoMedioMax) ? '✅ OK' :
+                    '⚠️ FORA';
+                mostrarToast(
+                    `Pesagem salva! ${cavidades.length}/${numCavidadesTotal} cavidades • Média: ${media.toFixed(3)}g ${statusMedia}`,
+                    'success');
+
+                formPesagem.reset();
+                inputCavidades.value = 12;
                 infoProdutoLimites.style.display = 'none';
-            }
-            atualizarEstatisticas();
-        }
+                atualizarCavidadesGrid();
+                statMedia.textContent = '-';
+                statMax.textContent = '-';
+                statMin.textContent = '-';
+                statPreenchidos.textContent = '0';
+                statLimitsContainer.style.display = 'none';
+                statStatusContainer.style.display = 'none';
 
-        // ==================== SALVAR PESAGEM ====================
-        function salvarPesagem(e) {
-            e.preventDefault();
-
-            const maquina = selMaquina.value;
-            const produtoId = selProduto.value;
-            const ciclo = inputCiclo.value.trim();
-            const turno = selTurno.value;
-            const inspetor = inputInspetor.value.trim();
-            const numCavidades = parseInt(inputCavidades.value);
-
-            // Validações
-            if (!maquina) { mostrarToast('Selecione uma máquina!', 'error'); return; }
-            if (!produtoId) { mostrarToast('Selecione um produto!', 'error'); return; }
-            if (!turno) { mostrarToast('Selecione o turno!', 'error'); return; }
-            if (!inspetor) { mostrarToast('Informe o nome do inspetor!', 'error'); return; }
-            if (!numCavidades || numCavidades < 1) { mostrarToast('Número de cavidades inválido!', 'error'); return; }
-
-            const produto = produtos.find(p => p.id === produtoId);
-            if (!produto) { mostrarToast('Produto não encontrado!', 'error'); return; }
-
-            // Coletar pesos
-            const inputsCav = cavidadesGrid.querySelectorAll('.cavidade-input');
-            const cavidades = [];
-            let todosPreenchidos = true;
-            inputsCav.forEach(inp => {
-                const num = parseInt(inp.dataset.cavidade);
-                const val = parseFloat(inp.value);
-                if (isNaN(val) || inp.value.trim() === '') {
-                    todosPreenchidos = false;
-                } else {
-                    cavidades.push({ num, peso: val });
-                }
-            });
-
-            if (!todosPreenchidos || cavidades.length !== numCavidades) {
-                mostrarToast('Preencha todos os pesos das cavidades!', 'error');
-                return;
+                mudarTab('dashboard');
             }
 
-            const pesos = cavidades.map(c => c.peso);
-            const media = pesos.reduce((a, b) => a + b, 0) / pesos.length;
-            const pesoMax = Math.max(...pesos);
-            const pesoMin = Math.min(...pesos);
-
-            const novaPesagem = {
-                id: gerarId(),
-                maquina,
-                produtoId: produto.id,
-                produtoNome: produto.nome,
-                produtoPesoMedioMin: produto.pesoMedioMin,
-                produtoPesoMedioMax: produto.pesoMedioMax,
-                ciclo,
-                turno,
-                inspetor,
-                dataHora: new Date().toISOString(),
-                numCavidades,
-                cavidades,
-                media,
-                pesoMax,
-                pesoMin,
-            };
-
-            pesagens.push(novaPesagem);
-            salvarPesagens();
-            atualizarDatalistInspetores();
-            atualizarHeader();
-            renderDashboard();
-            renderHistorico();
-
-            // Feedback
-            const statusMedia = (media >= produto.pesoMedioMin && media <= produto.pesoMedioMax) ? '✅ OK' : '⚠️ FORA';
-            mostrarToast(`Pesagem salva! Média: ${media.toFixed(3)}g ${statusMedia}`, 'success');
-
-            // Limpar formulário
-            formPesagem.reset();
-            inputCavidades.value = 12;
-            infoProdutoLimites.style.display = 'none';
-            atualizarCavidadesGrid();
-            statMedia.textContent = '-';
-            statMax.textContent = '-';
-            statMin.textContent = '-';
-            statPreenchidos.textContent = '0';
-            statLimitsContainer.style.display = 'none';
-            statStatusContainer.style.display = 'none';
-            selMaquina.focus();
-        }
-
-        // ==================== HISTÓRICO ====================
-        function filtrarPesagens() {
-            let resultado = [...pesagens];
-
-            const di = filtroDataInicio.value;
-            const df = filtroDataFim.value;
-            const maq = filtroMaquina.value;
-            const prod = filtroProduto.value;
-            const insp = filtroInspetor.value.trim().toLowerCase();
-
-            if (di) {
-                const dataInicio = new Date(di);
-                dataInicio.setHours(0, 0, 0, 0);
-                resultado = resultado.filter(p => new Date(p.dataHora) >= dataInicio);
-            }
-            if (df) {
-                const dataFim = new Date(df);
-                dataFim.setHours(23, 59, 59, 999);
-                resultado = resultado.filter(p => new Date(p.dataHora) <= dataFim);
-            }
-            if (maq) {
-                resultado = resultado.filter(p => p.maquina === maq);
-            }
-            if (prod) {
-                resultado = resultado.filter(p => p.produtoId === prod);
-            }
-            if (insp) {
-                resultado = resultado.filter(p => p.inspetor.toLowerCase().includes(insp));
+            /* ============ Limpeza de turno ============ */
+            function abrirModalLimpeza() {
+                inputResponsavelLimpeza.value = '';
+                modalLimparTurno.classList.add('show');
+                setTimeout(() => inputResponsavelLimpeza.focus(), 150);
             }
 
-            // Ordenar por data (mais recente primeiro)
-            resultado.sort((a, b) => new Date(b.dataHora) - new Date(a.dataHora));
-
-            return resultado;
-        }
-
-        function renderHistorico() {
-            const resultado = filtrarPesagens();
-            totalRegistros.textContent = resultado.length;
-
-            if (resultado.length === 0) {
-                historicoTableBody.innerHTML = `
-                    <tr>
-                        <td colspan="13" style="text-align:center;padding:30px;color:#9ca3af;">
-                            Nenhuma pesagem encontrada com os filtros atuais.
-                        </td>
-                    </tr>`;
-                return;
+            function fecharModalLimpeza() {
+                modalLimparTurno.classList.remove('show');
             }
 
-            historicoTableBody.innerHTML = resultado.map((p, index) => {
-                const data = new Date(p.dataHora);
-                const dataStr = data.toLocaleDateString('pt-BR') + ' ' + data.toLocaleTimeString(
-                'pt-BR', { hour: '2-digit', minute: '2-digit' });
-                const media = p.media;
-                const minOk = p.produtoPesoMedioMin;
-                const maxOk = p.produtoPesoMedioMax;
-                let statusHtml = '';
-                let statusClasse = '';
-                if (media >= minOk && media <= maxOk) {
-                    statusHtml = '<span class="status-badge ok">✅ OK</span>';
-                    statusClasse = 'ok';
-                } else if (media < minOk) {
-                    statusHtml = '<span class="status-badge danger">⚠️ Abaixo</span>';
-                    statusClasse = 'danger';
-                } else {
-                    statusHtml = '<span class="status-badge warning">⚠️ Acima</span>';
-                    statusClasse = 'warning';
+            function registrarLimpezaTurno() {
+                const responsavel = inputResponsavelLimpeza.value.trim();
+                if (!responsavel) {
+                    mostrarToast('Informe o nome do responsável pela limpeza!', 'error');
+                    return;
                 }
 
-                const rowId = `row-${p.id}`;
-                const detailId = `detail-${p.id}`;
+                const registroLimpeza = {
+                    id: gerarId(),
+                    tipoLimpeza: true,
+                    maquina: 'Todas',
+                    produtoNome: '🧹 Limpeza de Turno',
+                    responsavel: responsavel,
+                    dataHora: new Date().toISOString(),
+                    turno: null,
+                    ciclo: null,
+                    inspetor: null,
+                    cavidades: [],
+                    media: null,
+                    pesoMax: null,
+                    pesoMin: null,
+                    produtoPesoMedioMin: null,
+                    produtoPesoMedioMax: null,
+                    numCavidades: 0,
+                };
 
-                // Criar tags das cavidades para o detalhe
-                const cavidadesTags = p.cavidades.map(c =>
-                    `<span class="detail-cavidade-tag">C${c.num}: <strong>${c.peso.toFixed(3)}g</strong></span>`
-                ).join(' ');
+                pesagens.push(registroLimpeza);
+                salvarPesagens();
+                atualizarHeader();
+                renderDashboard();
+                renderHistorico();
+                fecharModalLimpeza();
+                mostrarToast(`Limpeza de turno registrada! Responsável: ${responsavel}`, 'success');
+            }
 
-                return `
-                    <tr class="row-expand" data-rowid="${rowId}" data-detailid="${detailId}">
+            /* ============ Histórico ============ */
+            function filtrarPesagens() {
+                let resultado = [...pesagens];
+                const di = filtroDataInicio.value,
+                    df = filtroDataFim.value,
+                    maq = filtroMaquina.value,
+                    prod = filtroProduto.value,
+                    insp = filtroInspetor.value.trim().toLowerCase();
+                if (di) {
+                    const dataInicio = new Date(di);
+                    dataInicio.setHours(0, 0, 0, 0);
+                    resultado = resultado.filter(p => new Date(p.dataHora) >= dataInicio);
+                }
+                if (df) {
+                    const dataFim = new Date(df);
+                    dataFim.setHours(23, 59, 59, 999);
+                    resultado = resultado.filter(p => new Date(p.dataHora) <= dataFim);
+                }
+                if (maq) resultado = resultado.filter(p => p.tipoLimpeza || p.maquina === maq);
+                if (prod) resultado = resultado.filter(p => p.tipoLimpeza || p.produtoId === prod);
+                if (insp) {
+                    resultado = resultado.filter(p => {
+                        if (p.tipoLimpeza) return p.responsavel && p.responsavel.toLowerCase().includes(insp);
+                        return p.inspetor && p.inspetor.toLowerCase().includes(insp);
+                    });
+                }
+                resultado.sort((a, b) => new Date(b.dataHora) - new Date(a.dataHora));
+                return resultado;
+            }
+
+            function renderHistorico() {
+                const resultado = filtrarPesagens();
+                totalRegistros.textContent = resultado.length;
+                if (resultado.length === 0) {
+                    historicoTableBody.innerHTML =
+                        `<tr><td colspan="13" style="text-align:center;padding:30px;color:#9ca3af;">Nenhum registro encontrado.</td></tr>`;
+                    return;
+                }
+                historicoTableBody.innerHTML = resultado.map(p => {
+                    const data = new Date(p.dataHora);
+                    const dataStr = data.toLocaleDateString('pt-BR') + ' ' + data.toLocaleTimeString('pt-BR', {
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+
+                    if (p.tipoLimpeza) {
+                        return `<tr class="limpeza-row">
+                            <td>🧹</td>
+                            <td>${dataStr}</td>
+                            <td><em>Todas</em></td>
+                            <td><span class="status-badge info">🧹 Limpeza de Turno</span></td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td><strong>${p.responsavel || '-'}</strong></td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td><span class="status-badge info">Limpeza</span></td>
+                            <td><button class="btn btn-danger btn-sm btn-excluir-pesagem" data-id="${p.id}" title="Excluir">🗑️</button></td>
+                        </tr>`;
+                    }
+
+                    const media = p.media,
+                        minOk = p.produtoPesoMedioMin,
+                        maxOk = p.produtoPesoMedioMax;
+                    let statusHtml = '';
+                    if (media >= minOk && media <= maxOk) statusHtml =
+                        '<span class="status-badge ok">✅ OK</span>';
+                    else if (media < minOk) statusHtml =
+                        '<span class="status-badge danger">⚠️ Abaixo</span>';
+                    else statusHtml = '<span class="status-badge warning">⚠️ Acima</span>';
+                    const detailId = `detail-${p.id}`;
+                    const preenchidas = p.cavidades.length,
+                        total = p.numCavidades;
+                    const displayCavidades = `${preenchidas}/${total}`;
+                    const cavidadesTags = p.cavidades.map(c =>
+                        `<span class="detail-cavidade-tag">C${c.num}: <strong>${c.peso.toFixed(3)}g</strong></span>`
+                    ).join(' ');
+                    return `<tr class="row-expand" data-detailid="${detailId}">
                         <td><span class="expand-icon">▶</span></td>
-                        <td>${dataStr}</td>
-                        <td><strong>${p.maquina}</strong></td>
-                        <td>${p.produtoNome}</td>
-                        <td>${p.ciclo || '-'}</td>
-                        <td>${p.turno}</td>
-                        <td>${p.inspetor}</td>
-                        <td>${p.numCavidades}</td>
-                        <td><strong>${media.toFixed(3)}</strong></td>
-                        <td>${p.pesoMax.toFixed(3)}</td>
-                        <td>${p.pesoMin.toFixed(3)}</td>
+                        <td>${dataStr}</td><td><strong>${p.maquina}</strong></td><td>${p.produtoNome}</td><td>${p.ciclo || '-'}</td>
+                        <td>${formatarTurno(p.turno)}</td><td>${p.inspetor}</td><td>${displayCavidades}</td>
+                        <td><strong>${media.toFixed(3)}</strong></td><td>${p.pesoMax.toFixed(3)}</td><td>${p.pesoMin.toFixed(3)}</td>
                         <td>${statusHtml}</td>
-                        <td>
-                            <button class="btn btn-danger btn-sm btn-excluir-pesagem" data-id="${p.id}" title="Excluir">
-                                🗑️
-                            </button>
-                        </td>
+                        <td><button class="btn btn-danger btn-sm btn-excluir-pesagem" data-id="${p.id}" title="Excluir">🗑️</button></td>
                     </tr>
                     <tr class="detail-row" id="${detailId}">
                         <td colspan="13">
-                            <strong>📋 Detalhes das Cavidades:</strong>
-                            <div class="detail-cavidades" style="margin-top:8px;">${cavidadesTags}</div>
-                            <div style="margin-top:8px;font-size:0.8rem;">
-                                Limites do produto na data: 
-                                <strong>${minOk.toFixed(3)}g</strong> a <strong>${maxOk.toFixed(3)}g</strong> | 
-                                Média: <strong>${media.toFixed(3)}g</strong>
-                            </div>
+                            <strong>📋 Detalhes das Cavidades Preenchidas (${preenchidas} de ${total}):</strong>
+                            <div class="detail-cavidades" style="margin-top:8px;">${cavidadesTags || '<em>Nenhuma cavidade preenchida</em>'}</div>
+                            <div style="margin-top:8px;font-size:0.8rem;">Limites do produto: <strong>${minOk.toFixed(3)}g</strong> a <strong>${maxOk.toFixed(3)}g</strong> | Média: <strong>${media.toFixed(3)}g</strong></div>
                         </td>
-                    </tr>
-                `;
-            }).join('');
+                    </tr>`;
+                }).join('');
 
-            // Event listeners para expandir
-            historicoTableBody.querySelectorAll('.row-expand').forEach(row => {
-                row.addEventListener('click', function(e) {
-                    if (e.target.closest('.btn-excluir-pesagem')) return; // não expandir ao clicar no botão
-                    const detailId = this.dataset.detailid;
-                    const detailRow = document.getElementById(detailId);
-                    if (detailRow) {
-                        detailRow.classList.toggle('show');
-                        this.classList.toggle('expanded');
-                    }
+                historicoTableBody.querySelectorAll('.row-expand').forEach(row => {
+                    row.addEventListener('click', function(e) {
+                        if (e.target.closest('.btn-excluir-pesagem')) return;
+                        const detailRow = document.getElementById(this.dataset.detailid);
+                        if (detailRow) {
+                            detailRow.classList.toggle('show');
+                            this.classList.toggle('expanded');
+                        }
+                    });
                 });
-            });
 
-            // Event listeners para excluir
-            historicoTableBody.querySelectorAll('.btn-excluir-pesagem').forEach(btn => {
-                btn.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    const id = this.dataset.id;
-                    mostrarModal('Tem certeza que deseja excluir esta pesagem? Esta ação não pode ser desfeita.',
-                        () => {
-                            excluirPesagem(id);
+                historicoTableBody.querySelectorAll('.btn-excluir-pesagem').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const id = this.dataset.id;
+                        mostrarModal('Tem certeza que deseja excluir este registro?', () => excluirPesagem(id));
+                    });
+                });
+            }
+
+            function excluirPesagem(id) {
+                pesagens = pesagens.filter(p => p.id !== id);
+                salvarPesagens();
+                atualizarDatalistInspetores();
+                atualizarHeader();
+                renderDashboard();
+                renderHistorico();
+                mostrarToast('Registro excluído com sucesso!', 'success');
+            }
+
+            /* ============ Cadastros ============ */
+            function renderListaMaquinas() {
+                if (maquinas.length === 0) {
+                    listaMaquinas.innerHTML = '<p style="color:#9ca3af;">Nenhuma máquina cadastrada.</p>';
+                    return;
+                }
+                listaMaquinas.innerHTML = maquinas.map((m, i) =>
+                    `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f9fafb;border-radius:8px;margin-bottom:6px;border:1px solid #e5e7eb;">
+                        <span>🏗️ <strong>${m}</strong></span>
+                        <button class="btn btn-danger btn-sm btn-remover-maquina" data-index="${i}" title="Remover">🗑️</button>
+                    </div>`
+                ).join('');
+                listaMaquinas.querySelectorAll('.btn-remover-maquina').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idx = parseInt(this.dataset.index);
+                        const nome = maquinas[idx];
+                        const temRegistros = pesagens.some(p => p.maquina === nome);
+                        const msg = temRegistros ?
+                            `A máquina "${nome}" possui registros no histórico. Removê-la manterá os dados. Continuar?` :
+                            `Remover a máquina "${nome}"?`;
+                        mostrarModal(msg, () => {
+                            maquinas.splice(idx, 1);
+                            salvarMaquinas();
+                            atualizarSelectMaquinas();
+                            renderListaMaquinas();
+                            renderDashboard();
+                            mostrarToast('Máquina removida!', 'success');
                         });
-                });
-            });
-        }
-
-        function excluirPesagem(id) {
-            pesagens = pesagens.filter(p => p.id !== id);
-            salvarPesagens();
-            atualizarDatalistInspetores();
-            atualizarHeader();
-            renderDashboard();
-            renderHistorico();
-            mostrarToast('Pesagem excluída com sucesso!', 'success');
-        }
-
-        // ==================== CADASTROS ====================
-        function renderListaMaquinas() {
-            if (maquinas.length === 0) {
-                listaMaquinas.innerHTML = '<p style="color:#9ca3af;">Nenhuma máquina cadastrada.</p>';
-                return;
-            }
-            listaMaquinas.innerHTML = maquinas.map((m, i) => `
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f9fafb;border-radius:8px;margin-bottom:6px;border:1px solid #e5e7eb;">
-                    <span>🏗️ <strong>${m}</strong></span>
-                    <button class="btn btn-danger btn-sm btn-remover-maquina" data-index="${i}" title="Remover">🗑️</button>
-                </div>
-            `).join('');
-
-            listaMaquinas.querySelectorAll('.btn-remover-maquina').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const idx = parseInt(this.dataset.index);
-                    const nome = maquinas[idx];
-                    // Verificar se há pesagens vinculadas
-                    const temPesagens = pesagens.some(p => p.maquina === nome);
-                    const msg = temPesagens ?
-                        `A máquina "${nome}" possui pesagens registradas. Excluí-la não apagará o histórico. Deseja continuar?` :
-                        `Remover a máquina "${nome}"?`;
-                    mostrarModal(msg, () => {
-                        maquinas.splice(idx, 1);
-                        salvarMaquinas();
-                        atualizarSelectMaquinas();
-                        renderListaMaquinas();
-                        renderDashboard();
-                        mostrarToast('Máquina removida!', 'success');
                     });
                 });
-            });
-        }
-
-        function renderListaProdutos() {
-            if (produtos.length === 0) {
-                listaProdutos.innerHTML = '<p style="color:#9ca3af;">Nenhum produto cadastrado.</p>';
-                return;
             }
-            listaProdutos.innerHTML = produtos.map((p, i) => `
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f9fafb;border-radius:8px;margin-bottom:6px;border:1px solid #e5e7eb;">
-                    <div>
-                        <strong>📦 ${p.nome}</strong><br>
-                        <small>Limites: ${p.pesoMedioMin.toFixed(3)}g - ${p.pesoMedioMax.toFixed(3)}g</small>
-                    </div>
-                    <button class="btn btn-danger btn-sm btn-remover-produto" data-index="${i}" title="Remover">🗑️</button>
-                </div>
-            `).join('');
 
-            listaProdutos.querySelectorAll('.btn-remover-produto').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const idx = parseInt(this.dataset.index);
-                    const nome = produtos[idx].nome;
-                    const temPesagens = pesagens.some(p => p.produtoId === produtos[idx].id);
-                    const msg = temPesagens ?
-                        `O produto "${nome}" possui pesagens registradas. Excluí-lo não apagará o histórico. Deseja continuar?` :
-                        `Remover o produto "${nome}"?`;
-                    mostrarModal(msg, () => {
-                        produtos.splice(idx, 1);
-                        salvarProdutos();
-                        atualizarSelectProdutos();
-                        renderListaProdutos();
-                        atualizarInfoProduto();
-                        mostrarToast('Produto removido!', 'success');
+            function renderListaProdutos() {
+                if (produtos.length === 0) {
+                    listaProdutos.innerHTML = '<p style="color:#9ca3af;">Nenhum produto cadastrado.</p>';
+                    return;
+                }
+                listaProdutos.innerHTML = produtos.map((p, i) =>
+                    `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f9fafb;border-radius:8px;margin-bottom:6px;border:1px solid #e5e7eb;">
+                        <div><strong>📦 ${p.nome}</strong><br><small>Limites: ${p.pesoMedioMin.toFixed(3)}g - ${p.pesoMedioMax.toFixed(3)}g</small></div>
+                        <button class="btn btn-danger btn-sm btn-remover-produto" data-index="${i}" title="Remover">🗑️</button>
+                    </div>`
+                ).join('');
+                listaProdutos.querySelectorAll('.btn-remover-produto').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idx = parseInt(this.dataset.index);
+                        const nome = produtos[idx].nome;
+                        const temRegistros = pesagens.some(p => p.produtoId === produtos[idx].id);
+                        const msg = temRegistros ?
+                            `O produto "${nome}" possui registros no histórico. Removê-lo manterá os dados. Continuar?` :
+                            `Remover o produto "${nome}"?`;
+                        mostrarModal(msg, () => {
+                            produtos.splice(idx, 1);
+                            salvarProdutos();
+                            atualizarSelectProdutos();
+                            renderListaProdutos();
+                            atualizarInfoProduto();
+                            mostrarToast('Produto removido!', 'success');
+                        });
                     });
                 });
-            });
-        }
+            }
 
-        function adicionarMaquina() {
-            const nome = inputNovaMaquina.value.trim();
-            if (!nome) { mostrarToast('Digite o nome da máquina!', 'error'); return; }
-            if (maquinas.includes(nome)) { mostrarToast('Máquina já cadastrada!', 'error'); return; }
-            maquinas.push(nome);
-            salvarMaquinas();
-            atualizarSelectMaquinas();
-            renderListaMaquinas();
-            renderDashboard();
-            inputNovaMaquina.value = '';
-            mostrarToast('Máquina adicionada!', 'success');
-        }
+            function adicionarMaquina() {
+                const nome = inputNovaMaquina.value.trim();
+                if (!nome) { mostrarToast('Digite o nome da máquina!', 'error'); return; }
+                if (maquinas.includes(nome)) { mostrarToast('Máquina já cadastrada!', 'error'); return; }
+                maquinas.push(nome);
+                salvarMaquinas();
+                atualizarSelectMaquinas();
+                renderListaMaquinas();
+                renderDashboard();
+                inputNovaMaquina.value = '';
+                mostrarToast('Máquina adicionada!', 'success');
+            }
 
-        function adicionarProduto() {
-            const nome = inputNomeProduto.value.trim();
-            const min = parseFloat(inputPesoMin.value);
-            const max = parseFloat(inputPesoMax.value);
+            function adicionarProduto() {
+                const nome = inputNomeProduto.value.trim();
+                const min = parseFloat(inputPesoMin.value);
+                const max = parseFloat(inputPesoMax.value);
+                if (!nome) { mostrarToast('Digite o nome do produto!', 'error'); return; }
+                if (isNaN(min) || isNaN(max)) { mostrarToast('Informe os limites de peso!', 'error'); return; }
+                if (min >= max) { mostrarToast('Peso mínimo deve ser menor que o máximo!', 'error'); return; }
+                if (min < 0 || max < 0) { mostrarToast('Os pesos devem ser positivos!', 'error'); return; }
+                const novoProduto = { id: gerarId(), nome, pesoMedioMin: min, pesoMedioMax: max };
+                produtos.push(novoProduto);
+                salvarProdutos();
+                atualizarSelectProdutos();
+                renderListaProdutos();
+                inputNomeProduto.value = '';
+                inputPesoMin.value = '';
+                inputPesoMax.value = '';
+                mostrarToast('Produto adicionado!', 'success');
+            }
 
-            if (!nome) { mostrarToast('Digite o nome do produto!', 'error'); return; }
-            if (isNaN(min) || isNaN(max)) { mostrarToast('Informe os limites de peso!', 'error'); return; }
-            if (min >= max) { mostrarToast('Peso mínimo deve ser menor que o máximo!', 'error'); return; }
-            if (min < 0 || max < 0) { mostrarToast('Os pesos devem ser positivos!', 'error'); return; }
+            /* ============ Navegação ============ */
+            function mudarTab(nomeTab) {
+                navTabs.querySelectorAll('.nav-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.tab ===
+                    nomeTab));
+                allTabContents.forEach(content => content.classList.toggle('active', content.id === 'tab-' + nomeTab));
+                if (nomeTab === 'dashboard') renderDashboard();
+                if (nomeTab === 'historico') renderHistorico();
+                if (nomeTab === 'novaPesagem') {
+                    atualizarSelectMaquinas();
+                    atualizarSelectProdutos();
+                    atualizarCavidadesGrid();
+                    atualizarInfoProduto();
+                }
+                if (nomeTab === 'cadastros') { renderListaMaquinas();
+                    renderListaProdutos(); }
+            }
 
-            const novoProduto = {
-                id: gerarId(),
-                nome,
-                pesoMedioMin: min,
-                pesoMedioMax: max,
-            };
-            produtos.push(novoProduto);
-            salvarProdutos();
-            atualizarSelectProdutos();
-            renderListaProdutos();
-            inputNomeProduto.value = '';
-            inputPesoMin.value = '';
-            inputPesoMax.value = '';
-            mostrarToast('Produto adicionado!', 'success');
-        }
-
-        // ==================== NAVEGAÇÃO ====================
-        function mudarTab(nomeTab) {
-            // Atualizar botões
-            navTabs.querySelectorAll('.nav-tab').forEach(tab => {
-                tab.classList.toggle('active', tab.dataset.tab === nomeTab);
-            });
-            // Atualizar conteúdo
-            allTabContents.forEach(content => {
-                content.classList.toggle('active', content.id === 'tab-' + nomeTab);
-            });
-
-            // Renderizar conteúdo específico
-            if (nomeTab === 'dashboard') renderDashboard();
-            if (nomeTab === 'historico') renderHistorico();
-            if (nomeTab === 'novaPesagem') {
+            /* ============ Inicialização ============ */
+            function inicializar() {
+                carregarDados();
+                atualizarHeader();
                 atualizarSelectMaquinas();
                 atualizarSelectProdutos();
+                atualizarDatalistInspetores();
                 atualizarCavidadesGrid();
-                atualizarInfoProduto();
-            }
-            if (nomeTab === 'cadastros') {
+                renderDashboard();
+                renderHistorico();
                 renderListaMaquinas();
                 renderListaProdutos();
-            }
-        }
 
-        // ==================== INICIALIZAÇÃO ====================
-        function inicializar() {
-            carregarDados();
-            atualizarHeader();
-            atualizarSelectMaquinas();
-            atualizarSelectProdutos();
-            atualizarDatalistInspetores();
-            atualizarCavidadesGrid();
-            renderDashboard();
-            renderHistorico();
-            renderListaMaquinas();
-            renderListaProdutos();
-
-            // Event listeners - Tabs
-            navTabs.querySelectorAll('.nav-tab').forEach(tab => {
-                tab.addEventListener('click', () => {
-                    mudarTab(tab.dataset.tab);
+                navTabs.querySelectorAll('.nav-tab').forEach(tab => tab.addEventListener('click', () => mudarTab(tab.dataset
+                    .tab)));
+                formPesagem.addEventListener('submit', salvarPesagem);
+                inputCavidades.addEventListener('change', atualizarCavidadesGrid);
+                inputCavidades.addEventListener('input', () => {
+                    clearTimeout(inputCavidades._timeout);
+                    inputCavidades._timeout = setTimeout(atualizarCavidadesGrid, 300);
                 });
-            });
+                selProduto.addEventListener('change', atualizarInfoProduto);
+                btnFiltrar.addEventListener('click', renderHistorico);
+                btnLimparFiltros.addEventListener('click', () => {
+                    filtroDataInicio.value = '';
+                    filtroDataFim.value = '';
+                    filtroMaquina.value = '';
+                    filtroProduto.value = '';
+                    filtroInspetor.value = '';
+                    renderHistorico();
+                });
+                filtroInspetor.addEventListener('keydown', (e) => { if (e.key === 'Enter') renderHistorico(); });
+                btnAddMaquina.addEventListener('click', adicionarMaquina);
+                inputNovaMaquina.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault();
+                        adicionarMaquina(); } });
+                btnAddProduto.addEventListener('click', adicionarProduto);
+                modalConfirm.addEventListener('click', function(e) { if (e.target === modalConfirm) modalConfirm.classList
+                        .remove('show'); });
 
-            // Event listeners - Nova Pesagem
-            formPesagem.addEventListener('submit', salvarPesagem);
-            inputCavidades.addEventListener('change', atualizarCavidadesGrid);
-            inputCavidades.addEventListener('input', () => {
-                // Debounce simples
-                clearTimeout(inputCavidades._timeout);
-                inputCavidades._timeout = setTimeout(atualizarCavidadesGrid, 300);
-            });
-            selProduto.addEventListener('change', atualizarInfoProduto);
-            selMaquina.addEventListener('change', () => {
-                // Poderia pré-selecionar algo
-            });
+                btnLimparTurno.addEventListener('click', abrirModalLimpeza);
+                btnConfirmLimpeza.addEventListener('click', registrarLimpezaTurno);
+                btnCancelLimpeza.addEventListener('click', fecharModalLimpeza);
+                modalLimparTurno.addEventListener('click', function(e) { if (e.target === modalLimparTurno)
+                        fecharModalLimpeza(); });
+                inputResponsavelLimpeza.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault();
+                        registrarLimpezaTurno(); } });
 
-            // Event listeners - Histórico
-            btnFiltrar.addEventListener('click', renderHistorico);
-            btnLimparFiltros.addEventListener('click', () => {
-                filtroDataInicio.value = '';
-                filtroDataFim.value = '';
-                filtroMaquina.value = '';
-                filtroProduto.value = '';
-                filtroInspetor.value = '';
-                renderHistorico();
-            });
-            // Filtrar ao pressionar Enter no campo inspetor
-            filtroInspetor.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') renderHistorico();
-            });
+                setInterval(atualizarHeader, 60000);
+            }
 
-            // Event listeners - Cadastros
-            btnAddMaquina.addEventListener('click', adicionarMaquina);
-            inputNovaMaquina.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') { e.preventDefault();
-                    adicionarMaquina(); }
-            });
-            btnAddProduto.addEventListener('click', adicionarProduto);
-
-            // Fechar modal ao clicar fora
-            modalConfirm.addEventListener('click', function(e) {
-                if (e.target === modalConfirm) {
-                    modalConfirm.classList.remove('show');
-                }
-            });
-
-            // Atualizar header a cada minuto
-            setInterval(atualizarHeader, 60000);
-
-            console.log('✅ Sistema de Pesagem inicializado com sucesso!');
-            console.log(`   Máquinas: ${maquinas.length} | Produtos: ${produtos.length} | Pesagens: ${pesagens.length}`);
-        }
-
-        // ==================== INICIAR ====================
-        document.addEventListener('DOMContentLoaded', inicializar);
-    })();
-</script>
+            document.addEventListener('DOMContentLoaded', inicializar);
+        })();
+    </script>
 </body>
 </html>
